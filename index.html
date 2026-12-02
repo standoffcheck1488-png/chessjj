@@ -24,8 +24,8 @@ h1{font-family:'Russo One';margin:2px 0;font-size:clamp(22px,7vw,32px);color:var
 .badge{display:inline-block;font-family:'Russo One';background:linear-gradient(180deg,var(--g2),var(--g));color:#3a2300;font-size:11px;padding:2px 8px;transform:skewX(-10deg);border-radius:4px}
 .sub{font-size:11px;color:#b79ade}.hright{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .chip{font-family:'Russo One';font-size:10px;color:var(--g2);border:1.5px solid var(--ln);padding:5px 8px;border-radius:8px;background:#00000033}
-#muteB{cursor:pointer;font-size:14px;line-height:1;padding:6px 10px}
-#muteB.off{opacity:.55;text-decoration:line-through}
+#muteB{cursor:pointer;font-size:15px;line-height:1;padding:6px 10px}
+#muteB.off{opacity:.6;border-color:var(--rd);color:var(--rd)}
 .banner{display:flex;gap:6px;margin:8px 0 4px}.plate{flex:1;text-align:center;padding:7px 2px;font-family:'Russo One';font-size:12px;transform:skewX(-8deg);border-radius:8px;border:2px solid transparent}
 .plate span{display:inline-block;transform:skewX(8deg)}.plate.w{background:rgba(245,197,66,.1);color:var(--g2);border-color:rgba(245,197,66,.3)}.plate.b{background:rgba(255,46,95,.1);color:#ff9db4;border-color:rgba(255,46,95,.3)}
 .plate.w.on{background:rgba(245,197,66,.25);border-color:var(--g);box-shadow:0 0 14px rgba(245,197,66,.4)}.plate.b.on{background:rgba(255,46,95,.25);border-color:var(--rd);box-shadow:0 0 14px rgba(255,46,95,.4)}
@@ -98,10 +98,12 @@ textarea{width:100%;height:64px;background:#12061f;color:#cdb4ea;border:2px soli
 .tg.on{background:var(--g)}.tg::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.tg.on::after{left:23px}
 input[type=range]{width:100%;accent-color:var(--g);height:26px;cursor:pointer}
 .sndlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.snd{display:flex;align-items:center;gap:6px;background:#1c0c33;border:1.5px solid var(--ln);border-radius:9px;padding:6px 8px;font-size:10px;color:#b79ade}
+.snd{display:flex;align-items:center;gap:5px;background:#1c0c33;border:1.5px solid var(--ln);border-radius:9px;padding:6px 7px;font-size:10px;color:#b79ade}
 .snd.ok{border-color:var(--ok);color:var(--fg)}
-.snd .st{font-size:12px}
-.snd button{margin-left:auto;background:none;border:0;color:var(--g);font-size:13px;cursor:pointer;padding:2px 4px}
+.snd.loc{border-color:var(--info);color:var(--fg)}
+.snd .st{font-size:12px;flex:none}
+.snd .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snd button{background:none;border:0;color:var(--g);font-size:12px;cursor:pointer;padding:2px 3px;flex:none}
 .stat{display:flex;gap:8px;margin-top:8px}.stat>div{flex:1;background:#1c0c33;border:1px solid var(--ln);border-radius:10px;padding:7px;text-align:center}
 .stat b{display:block;font-family:'Russo One';font-size:18px;color:var(--g2)}.stat small{font-size:9px;color:#9f83c9}
 #toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(20px);z-index:99;opacity:0;background:var(--pn);border:2px solid var(--g);color:var(--g2);font-family:'Russo One';font-size:12px;padding:9px 14px;border-radius:10px;transition:.25s;max-width:88vw;text-align:center;pointer-events:none}
@@ -109,7 +111,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:26px;cursor:pointer}
 </style></head><body>
 <div id="app">
 <header><div><div class="badge">JOJO</div><h1>STAND CHESS</h1><div class="sub" id="whoami">⚡ Джостары против Замка DIO ⚡</div></div>
-<div class="hright"><button class="chip" id="muteB" title="Звук">🔊</button><div class="chip" id="mChip">🤖 Бот</div></div></header>
+<div class="hright"><button class="chip" id="muteB" title="Звук вкл/выкл">🔊</button><div class="chip" id="mChip">🤖 Бот</div></div></header>
 <div class="screen on" id="scr-game">
 <div class="banner"><div class="plate w on" id="pW"><span>Джостары</span></div><div class="vs">VS</div><div class="plate b" id="pB"><span>Замок DIO</span></div></div>
 <div id="turnLine">Ход — белых</div><div id="sinfo"></div>
@@ -145,10 +147,12 @@ input[type=range]{width:100%;accent-color:var(--g);height:26px;cursor:pointer}
 <div class="toggle">🔊 Звуки стендов<div class="tg on" id="tgSnd"></div></div>
 <div class="toggle">📳 Вибрация<div class="tg on" id="tgVib"></div></div>
 <div class="lb">Громкость</div><input type="range" id="volR" min="0" max="100" value="80">
-<div class="lb">Файлы звуков (папка sfx/ в репозитории)</div>
-<div class="nt">У каждого стенда СВОЙ звук: Star Platinum = sp.mp3 (или oraora.mp3), The World = tw.mp3 (или zawarudo.mp3), King Crimson = kc.mp3, Made in Heaven = mih.mp3. ✓ = файл играет, — = синтез. ▶ = тест. Файл по id приоритетнее файла-крика.</div>
+<div class="lb">Звуки стендов</div>
+<div class="nt">— = синтез (файла нет). ✓ = файл из sfx/ найден. 📁 = звук загружен с телефона. Можно НЕ трогать GitHub: нажми «📁 Загрузить звуки с телефона» и выбери mp3 — имена распознаются автоматически (star platinum.mp3 → sp, the world.mp3 → tw, king crimson.mp3 → kc, made in heaven.mp3 → mih, ora.mp3, zawarudo.mp3, move.mp3…). ▶ = тест, 📁 у строки = заменить именно этот звук.</div>
+<button class="btn wd" id="bLocal"><span>📁 Загрузить звуки с телефона</span></button>
+<input type="file" id="sndFiles" accept="audio/*,.mp3,.ogg,.wav,.m4a" multiple hidden>
 <div class="sndlist" id="sndList"></div>
-<button class="btn wd gh" id="bSndReload"><span>🔁 Перезагрузить звуки</span></button>
+<button class="btn wd gh" id="bSndReload"><span>🔁 Перезагрузить звуки из sfx/</span></button>
 <div class="lb">Профиль</div>
 <div class="stat"><div><b id="stW">0</b><small>победы</small></div><div><b id="stL">0</b><small>поражения</small></div><div><b id="stD">0</b><small>ничьи</small></div></div>
 <button class="btn wd gh" id="bReset"><span>🗑 Сбросить статистику</span></button>
@@ -167,7 +171,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:26px;cursor:pointer}
 <div class="ov" id="mCard"><div class="pnl"><div class="tt">Paisley Park</div><div class="ss">Выбери карту:</div><div class="op" id="cardO"></div></div></div>
 <div class="ov" id="mOver"><div class="pnl" id="overP"><div class="tt" id="oT" style="font-size:26px">ШАХ И МАТ!</div><div class="ss" id="oS" style="font-size:14px;color:#fff"></div><div class="ss" id="oQ"></div>
 <div style="display:flex;gap:8px"><button class="btn" id="oAgain"><span>🔄 Ещё</span></button><button class="btn gh" id="oMenu"><span>⚙ Меню</span></button></div></div></div>
-<div class="ov" id="mHelp"><div class="pnl"><div class="tt">Как играть</div><div id="helpRows"></div><div class="nt">Ход королём = активация стенда. Star Platinum (ORA!) и The World (ZA WARUDO!) дают доп. ход, но звуки у них разные. King Crimson (с 4-го хода) — 3 хода подряд. Made in Heaven (с 10-го, 1 раз) — поле пустеет, шах и мат.</div><button class="btn wd" id="hClose"><span>Понятно!</span></button></div></div>
+<div class="ov" id="mHelp"><div class="pnl"><div class="tt">Как играть</div><div id="helpRows"></div><div class="nt">Ход королём = активация стенда и его звук. Star Platinum (ORA!) и The World (ZA WARUDO!) — доп. ход, звуки разные. King Crimson (с 4-го хода) — 3 хода подряд. Made in Heaven (с 10-го, 1 раз) — поле пустеет, шах и мат.</div><button class="btn wd" id="hClose"><span>Понятно!</span></button></div></div>
 <div id="toast"></div>
 <script>
 'use strict';
@@ -204,21 +208,32 @@ function KS(c){for(var i=0;i<KP.length;i++)if(KP[i].id===kings[c])return KP[i];r
 var VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
 var WQ={w:['— Яре-яре дайз…','— Причина поражения — гнев.','— УРААА!','— Это Реквием.'],b:['— KONO DIO DA!','— Бесполезно!','— Время стёрто.','— УРИИИ!']};
 var TST={undo:'♾️ Ход отменён!',revive:'🐞 Фигура вернулась!',swap:'🧶 Обмен!',freeze:'❄️ Заморозка!',bubble:'🫧 Пузырь!',pull:'✋ Притяжение!',clone:'💋 Клон!',portal:'🤐 Портал!',extra:'⚡ Дополнительный ход!',gravity:'🌙 Пешки отброшены!',evolve:'🐍 Эволюция!',pawns:'🇺🇸 Пешки из параллели!',virus:'🦠 Вирус!',freezeAdj:'🧊 Лёд!',mark:'🕐 Откат!',block:'🃏 Блокировка!',cards2:'🏞️ Карта выбрана!',mine:'🌦️ Минное поле!',crimson:'👑 KING CRIMSON: 3 хода подряд!',mih:'⏩ MADE IN HEAVEN!'};
-/* У каждого стенда свой крик-файл (никаких общих имён между стендами) */
 var SCRY={ger:'requiem',ge:'dorarara',sf:'ora',tusk:'freeze',sw:'bubble',hand:'hand',kiss:'kiss',sticky:'zip',sp:'oraora',tw:'zawarudo',kc:'kc',mih:'mih',cm:'cmoon',ws:'wsnake',d4c:'d4c',ph:'virus',horus:'horus',mandom:'mandom',space:'cards',paisley:'paisley',weather:'weather'};
 var EVENTS=['move','cap','check','win','lose','draw','select','promo'];
-var SND={},vol=.8;
+var SND={},vol=.8,LOCAL={};
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'');}
+var ALIAS={starplatinum:'sp',starplatinumthe world:'sp',platinum:'sp',theworld:'tw',world:'tw',zawarudo:'zawarudo',kingcrimson:'kc',crimson:'kc',madeinheaven:'mih',heaven:'mih',goldexperiencerequiem:'ger',requiem:'requiem',goldexperience:'ge',dorarara:'dorarara',stonefree:'sf',tuskact4:'tusk',tusk:'tusk',softandwet:'sw',softwet:'sw',thehand:'hand',stickyfingers:'sticky',zip:'zip',cmoon:'cmoon',whitesnake:'ws',wsnake:'wsnake',purplehaze:'ph',virus:'virus',weatherreport:'weather',spacestriking:'space',paisleypark:'paisley',capture:'cap',promotion:'promo',oraora:'oraora',ora:'ora'};
 function sndNames(){var s={};EVENTS.forEach(function(n){s[n]=1;});Object.keys(SCRY).forEach(function(k){s[SCRY[k]]=1;});KP.forEach(function(p){s[p.id]=1;});return Object.keys(s);}
-function loadSnds(){sndNames().forEach(function(n){var e={ok:0,au:null};SND[n]=e;
-try{var a=new Audio('sfx/'+n+'.mp3');a.preload='auto';
-a.addEventListener('canplaythrough',function(){e.ok=1;e.au=a;renderSndList();},{once:true});
-a.addEventListener('error',function(){var b=new Audio('sfx/'+n+'.ogg');b.preload='auto';
-b.addEventListener('canplaythrough',function(){e.ok=1;e.au=b;renderSndList();},{once:true});
-b.addEventListener('error',function(){renderSndList();},{once:true});b.load();},{once:true});
-a.load();}catch(err){}});}
+function setSound(n,au,loc){SND[n]={ok:1,au:au,local:loc?1:0};renderSndList();}
+function tryPaths(n,paths,i){if(i>=paths.length){renderSndList();return;}var a=new Audio(paths[i]);a.preload='auto';
+a.addEventListener('canplaythrough',function(){setSound(n,a,0);},{once:true});
+a.addEventListener('error',function(){tryPaths(n,paths,i+1);},{once:true});a.load();}
+function loadSnds(){sndNames().forEach(function(n){if(SND[n]&&SND[n].ok)return;SND[n]={ok:0,au:null};
+tryPaths(n,['sfx/'+n+'.mp3','sfx/'+n+'.ogg',n+'.mp3',n+'.ogg','sfx/'+n+'.MP3','sfx/'+n+'.wav'],0);});}
 function playSnd(n){if(!soundOn||!n)return 0;var e=SND[n];if(e&&e.ok&&e.au){try{e.au.currentTime=0;e.au.volume=vol;var p=e.au.play();if(p&&p.catch)p.catch(function(){});return 1;}catch(err){}}return 0;}
 function standSnd(c){return playSnd(kings[c])||playSnd(SCRY[kings[c]]);}
-function renderSndList(){var g=$('sndList');if(!g)return;g.innerHTML='';sndNames().forEach(function(n){var e=SND[n]||{ok:0};var d=document.createElement('div');d.className='snd'+(e.ok?' ok':'');d.innerHTML='<span class="st">'+(e.ok?'✓':'—')+'</span><span>'+n+'</span>';var b=document.createElement('button');b.textContent='▶';b.title='Тест';b.onclick=function(){if(!playSnd(n)){var fn=SFX[n];if(fn)fn();else beep(600,.12,'triangle',.12);}};d.appendChild(b);g.appendChild(d);});}
+function persistLocal(){try{var s=JSON.stringify(LOCAL);if(s.length<3400000)localStorage.setItem('jc_localsnds',s);}catch(e){}}
+function addLocal(n,file){var r=new FileReader();r.onload=function(){var url=r.result;var a=new Audio(url);a.preload='auto';
+a.addEventListener('canplaythrough',function(){setSound(n,a,1);LOCAL[n]=url;persistLocal();toast('📁 Звук «'+n+'» загружен');},{once:true});
+a.addEventListener('error',function(){toast('Не читается: '+file.name);},{once:true});a.load();};r.readAsDataURL(file);}
+function matchName(fn){var k=norm(String(fn).replace(/\.(mp3|ogg|wav|m4a|aac)$/i,''));if(ALIAS[k])return ALIAS[k];if(SND.hasOwnProperty(k))return k;return null;}
+function restoreLocal(){try{var s=localStorage.getItem('jc_localsnds');if(!s)return;var o=JSON.parse(s);Object.keys(o).forEach(function(n){LOCAL[n]=o[n];var a=new Audio(o[n]);a.preload='auto';a.addEventListener('canplaythrough',function(){setSound(n,a,1);},{once:true});a.load();});}catch(e){}}
+function renderSndList(){var g=$('sndList');if(!g)return;g.innerHTML='';sndNames().forEach(function(n){var e=SND[n]||{ok:0};
+var d=document.createElement('div');d.className='snd'+(e.ok?(e.local?' loc':' ok'):'');
+d.innerHTML='<span class="st">'+(e.ok?(e.local?'📁':'✓'):'—')+'</span><span class="nm">'+n+'</span>';
+var t=document.createElement('button');t.textContent='▶';t.title='Тест';t.onclick=function(){if(!playSnd(n)){var fn=SFX[n];if(fn)fn();else beep(600,.12,'triangle',.14);}};d.appendChild(t);
+var f=document.createElement('button');f.textContent='📁';f.title='Заменить звук';f.onclick=function(){var inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.ogg,.wav,.m4a';inp.onchange=function(){if(inp.files[0])addLocal(n,inp.files[0]);};inp.click();};d.appendChild(f);
+g.appendChild(d);});}
 var KN=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],DG=[[1,1],[1,-1],[-1,1],[-1,-1]],OR=[[1,0],[-1,0],[0,1],[0,-1]],D8=OR.concat(DG);
 function initBoard(){var b=new Array(64).fill(null),bk=['r','n','b','q','k','b','n','r'];for(var f=0;f<8;f++){b[f]={t:bk[f],c:B,id:'b'+f};b[8+f]={t:'p',c:B,id:'b'+(8+f)};b[48+f]={t:'p',c:W,id:'w'+(48+f)};b[56+f]={t:bk[f],c:W,id:'w'+(56+f)};}return b;}
 function atk(b,sq,by){var r=sq>>3,f=sq&7,pd=by==W?1:-1,i,nr,nf,q;
@@ -284,8 +299,11 @@ function csSet(k,v){try{if(CS)CS.setItem(k,JSON.stringify(v),function(){});else 
 function csGet(k,cb){try{if(CS)CS.getItem(k,function(e,v){cb(v?JSON.parse(v):null);});else{var v=localStorage.getItem('jc_'+k);cb(v?JSON.parse(v):null);}}catch(e){cb(null);}}
 var tgU=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
 if(tgU)$('whoami').textContent='👤 '+(tgU.first_name||tgU.username||'игрок')+' · ⚡ Джостары vs DIO';
-var AC=0;document.addEventListener('pointerdown',function(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();}catch(e){}},{once:true});
-function beep(f,d,t,v,sl){if(!soundOn)return;try{if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;if(sl)o.frequency.exponentialRampToValueAtTime(sl,AC.currentTime+d);g.gain.value=(v||.12)*vol;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+var AC=0;
+function ensureAC(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+document.addEventListener('pointerdown',ensureAC);
+document.addEventListener('touchstart',ensureAC);
+function beep(f,d,t,v,sl){if(!soundOn)return;ensureAC();try{if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;if(sl)o.frequency.exponentialRampToValueAtTime(sl,AC.currentTime+d);g.gain.value=(v||.12)*vol;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
 function bst(n,f,d,t,v){for(var i=0;i<n;i++)(function(i){setTimeout(function(){beep(f*(1+i*.04),d,t,v);},i*d*700);})(i);}
 function vib(p){if(!vibOn)return;try{if(tg&&tg.HapticFeedback){if(p>=80)tg.HapticFeedback.impactOccurred('heavy');else if(p>=30)tg.HapticFeedback.impactOccurred('medium');else tg.HapticFeedback.impactOccurred('light');}navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 var SFX={extra:function(){beep(70,.5,'sawtooth',.18,40);setTimeout(function(){beep(1200,.05,'square',.1);},400);},oraora:function(){bst(9,760,.045,'square',.11);setTimeout(function(){beep(300,.12,'sawtooth',.12,120);},420);},undo:function(){beep(900,.4,'sine',.12,120);},revive:function(){beep(300,.3,'sine',.12,600);},swap:function(){beep(500,.1);setTimeout(function(){beep(700,.1);},120);},freeze:function(){beep(1400,.3,'sine',.1,300);},bubble:function(){beep(400,.3,'sine',.1,800);},pull:function(){beep(200,.3,'sawtooth',.12,60);},portal:function(){beep(600,.2,'sine',.1,1400);},gravity:function(){bst(3,180,.12,'sawtooth',.12);},virus:function(){beep(120,.4,'sawtooth',.14,60);},freezeAdj:function(){beep(1600,.25,'sine',.1,500);},clone:function(){bst(3,800,.05,'square',.08);},mark:function(){beep(1000,.08,'triangle',.1);setTimeout(function(){beep(1000,.08,'triangle',.1);},200);},block:function(){bst(4,500,.04,'square',.08);},pawns:function(){bst(4,300,.06,'triangle',.1);},cards2:function(){beep(700,.15,'sine',.1);setTimeout(function(){beep(900,.15,'sine',.1);},160);},mine:function(){beep(300,.4,'sine',.1,100);},evolve:function(){beep(500,.3,'sine',.12,1000);},crimson:function(){beep(160,.35,'sawtooth',.16,60);setTimeout(function(){bst(6,900,.04,'square',.09);},120);},mih:function(){beep(200,1.2,'sawtooth',.14,2400);setTimeout(function(){bst(10,600,.05,'square',.08);},300);},move:function(){beep(340,.07,'triangle',.1);},cap:function(){beep(150,.16,'sawtooth',.16);},check:function(){beep(660,.12);setTimeout(function(){beep(500,.18);},110);},select:function(){beep(460,.05,'triangle',.07);},promo:function(){beep(700,.1,'triangle',.1);},win:function(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,.18,'triangle',.14);},i*130);});},lose:function(){beep(200,.4,'sawtooth',.14);},draw:function(){beep(300,.3,'sine',.1);}};
@@ -428,12 +446,15 @@ seg('sgSide',function(v){huC=v;botC=v==W?B:W;csSet('side',v);if(mode!='net')star
 seg('sgLvl',function(v){lvl=+v;csSet('level',v);});
 seg('sgTheme',function(v){theme=v;csSet('theme',v);applyTheme();});
 seg('sgStyle',function(v){bstyle=v;csSet('style',v);applyTheme();});
-function syncMute(){$('muteB').textContent=soundOn?'🔊':'';$('muteB').classList.toggle('off',!soundOn);$('tgSnd').classList.toggle('on',soundOn);}
-$('muteB').onclick=function(){soundOn=!soundOn;csSet('sound',soundOn);syncMute();if(soundOn)beep(660,.1,'triangle',.1);};
-$('tgSnd').onclick=function(){soundOn=!soundOn;csSet('sound',soundOn);syncMute();if(soundOn)beep(660,.1,'triangle',.1);};
+function syncMute(){$('muteB').textContent=soundOn?'🔊':'🔇';$('muteB').classList.toggle('off',!soundOn);$('tgSnd').classList.toggle('on',soundOn);}
+$('muteB').onclick=function(){soundOn=!soundOn;csSet('sound',soundOn);syncMute();if(soundOn){ensureAC();beep(660,.1,'triangle',.12);}};
+$('tgSnd').onclick=function(){soundOn=!soundOn;csSet('sound',soundOn);syncMute();if(soundOn){ensureAC();beep(660,.1,'triangle',.12);}};
 $('tgVib').onclick=function(){this.classList.toggle('on');vibOn=this.classList.contains('on');csSet('vib',vibOn);vib(20);};
 $('volR').oninput=function(){vol=this.value/100;csSet('vol',vol);};
-$('bSndReload').onclick=function(){SND={};loadSnds();toast('Перезагружаю звуки…');};
+$('bSndReload').onclick=function(){Object.keys(SND).forEach(function(n){if(!SND[n].local)SND[n]={ok:0,au:null};});loadSnds();renderSndList();toast('Ищу файлы в sfx/…');};
+$('bLocal').onclick=function(){$('sndFiles').click();};
+$('sndFiles').onchange=function(){var fs=this.files,ok=0,miss=[];for(var i=0;i<fs.length;i++){var n=matchName(fs[i].name);if(n){addLocal(n,fs[i]);ok++;}else miss.push(fs[i].name);}
+this.value='';toast(ok?('📁 Загружено: '+ok+(miss.length?', не распознано: '+miss.length:'')):('Не распознано: '+miss.join(', ')));};
 $('bReset').onclick=function(){statD={w:0,l:0,d:0};saveStats();toast('Статистика сброшена');};
 var ICE={iceServers:[
 {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
@@ -535,7 +556,7 @@ csGet('sound',function(v){if(v!=null){soundOn=v;syncMute();}});
 csGet('vib',function(v){if(v!=null){vibOn=v;$('tgVib').classList.toggle('on',v);}});
 csGet('vol',function(v){if(v!=null){vol=v;$('volR').value=Math.round(vol*100);}});
 csGet('stats',function(v){if(v){statD=v;$('stW').textContent=v.w;$('stL').textContent=v.l;$('stD').textContent=v.d;}});}
-buildSwatch();kLabels();buildSkinGrid();syncMute();loadSnds();renderSndList();loadCfg();orient=(mode=='bot')?huC:W;newGame();
+buildSwatch();kLabels();buildSkinGrid();syncMute();restoreLocal();loadSnds();renderSndList();loadCfg();orient=(mode=='bot')?huC:W;newGame();
 (function(){var id=null;
 if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start&&String(tg.initDataUnsafe.start).indexOf('r_')==0)id=String(tg.initDataUnsafe.start).slice(2);
 var q=new URLSearchParams(location.search).get('inv');if(q&&q.indexOf('r_')==0)id=q.slice(2);
