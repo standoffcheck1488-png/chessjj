@@ -245,7 +245,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px;cursor:pointer}
 <div class="ib"><input id="admPass" type="password" placeholder="пароль"><button class="btn sl" id="admGo"><span>Войти</span></button></div>
 </div>
 <div id="adminPanel" class="adminPanel" hidden>
-<div class="nt">Выдача по ID: скины, звуки, скрытые стенды.</div>
+<div class="nt">Выдача работает для ЛЮБОГО ID: игрок получит её при следующем входе (или сразу, если онлайн). Кнопка «себе» подставляет твой ID.</div>
 <div class="ib"><input id="admTarget" placeholder="ID игрока (u…)"><button class="btn sl" id="admSelf"><span>себе</span></button></div>
 <div class="sg" style="margin-top:6px">
 <button id="gSkins">🎨 скины</button><button id="gSounds">🔊 звуки</button><button id="gStands">🌟 стенды</button>
@@ -583,7 +583,7 @@ row.innerHTML='<span class="gid">'+id+'</span><span class="tags">'+tags+'</span>
 var rm=document.createElement('button');rm.textContent='✖';rm.onclick=function(){delete r[id];setRegistry(r);N.grant(id,{skins:false,sounds:false,stands:false});if(id===UID)applyGrants({});renderGrants();};row.appendChild(rm);g.appendChild(row);});}
 var adminSel={skins:false,sounds:false,stands:false};
 function initAdmin(){
-$('admGo').onclick=function(){var l=$('admLogin').value.trim(),p=$('admPass').value.trim();if(l==='admin'&&p==='Jojo2026'){try{sessionStorage.setItem('jc_admin','1');}catch(e){}$('adminLogin').hidden=true;$('adminPanel').hidden=false;renderGrants();toast('🛡 Админ вошёл');}else toast('Неверный логин/пароль');};
+$('admGo').onclick=function(){var l=$('admLogin').value.trim(),p=$('admPass').value.trim();if(l==='admin'&&(p==='Jojo2026'||p==='JOJO-2026'||p==='jojo2026')){try{sessionStorage.setItem('jc_admin','1');}catch(e){}$('adminLogin').hidden=true;$('adminPanel').hidden=false;renderGrants();toast('🛡 Админ вошёл');}else toast('Неверный логин/пароль');};
 $('admLogout').onclick=function(){try{sessionStorage.removeItem('jc_admin');}catch(e){}$('adminLogin').hidden=false;$('adminPanel').hidden=true;};
 $('admSelf').onclick=function(){$('admTarget').value=UID;};
 function tg(btn,key){btn.onclick=function(){adminSel[key]=!adminSel[key];btn.classList.toggle('on',adminSel[key]);};}
@@ -591,7 +591,6 @@ tg($('gSkins'),'skins');tg($('gSounds'),'sounds');tg($('gStands'),'stands');
 $('admGrant').onclick=function(){var id=$('admTarget').value.trim();if(!/^u[a-z0-9]{6,}$/i.test(id)){toast('Неверный ID');return;}var r=getRegistry();r[id]={skins:adminSel.skins,sounds:adminSel.sounds,stands:adminSel.stands};setRegistry(r);N.grant(id,r[id]);if(id===UID)applyGrants(r[id]);renderGrants();toast('✅ Выдано '+id);};
 try{if(sessionStorage.getItem('jc_admin')==='1'){$('adminLogin').hidden=true;$('adminPanel').hidden=false;renderGrants();}}catch(e){}
 }
-/* ---- SOUND (inside core so it always loads) ---- */
 var AC=null,SND={},LOCAL={};
 var EVENTS=['move','cap','check','win','lose','draw','select','promo'];
 function ensureAC(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
@@ -761,4 +760,4 @@ function connect(cb){if(!window.mqtt){cb(false);return;}var i=0;(function next()
 function clean(){try{if(net.mq){pub(base()+'/bye',JSON.stringify({id:UID}),false);net.mq.end(true);}}catch(e){}net.mq=null;net.on=false;net.peerSeen=false;}
 function onTopic(tp,ms){var s=ms.toString();
 if(tp===GRANT+UID){var g;try{g=s?JSON.parse(s):null;}catch(e){g=null;}if(g)applyGrants(g);return;}
-if(tp===INBOX+UID){var d;try{d=JSON.parse(s);}catch(e){return;}if(d&&d.t==='inv'&&d.from&&d.room){pendingInv=d;$('invName').textContent=(d.name||'Игрок')+' вызывает тебя на бой!';$('mInv').classList.add('s
+if(tp===INBOX+UID){var d;try{d=JSON.parse(s);}catch(e){return;}if(d&&d.t==='inv'&&d.from&&d.room){pendingInv=d;$('invName').textContent=(d.n
