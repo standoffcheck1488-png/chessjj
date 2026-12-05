@@ -47,7 +47,7 @@ h1{font-family:'Russo One';margin:2px 0;font-size:clamp(22px,7vw,32px);color:var
 .cdchip.active{border-color:var(--mg);color:var(--mg);animation:pulseB 1s infinite}
 .shell{position:relative;padding:9px;border:2px solid var(--ln);border-radius:16px;background:linear-gradient(145deg,var(--pn),var(--bg));box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,1,.3,1)}
 .shell.shake{animation:shk .4s}@keyframes shk{25%{transform:translate(-5px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,-1px)}}
-body.cine .shell{transform:scale(1.05)}
+body.cine .shell{transform:scale(1.06)}
 .board{position:relative;width:100%;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:8px;overflow:hidden}
 .sq{position:relative}.sq.lt{background:linear-gradient(135deg,var(--lt1),var(--lt2))}.sq.dk{background:linear-gradient(135deg,var(--dk1),var(--dk2))}
 .sq.last::before{content:'';position:absolute;inset:0;background:rgba(245,246,130,.5)}
@@ -70,7 +70,7 @@ body.s-green .coords,body.t-light .coords{color:rgba(0,0,0,.45)}
 .pieces{position:absolute;left:9px;top:9px;right:9px;bottom:9px;pointer-events:none}
 .pc{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center;transform:translate(calc(var(--f)*100%),calc(var(--r)*100%));transition:transform .28s cubic-bezier(.25,1,.4,1.1)}
 .pc.die{opacity:0;transform:translate(calc(var(--f)*100%),calc(var(--r)*100%)) scale(1.8);transition:.3s}
-.pc.ghost{opacity:.5;filter:blur(1px) grayscale(.4);transition:opacity .5s;pointer-events:none}.pc.ghost.fade{opacity:0}
+.pc.ghost{opacity:.55;filter:blur(1px) grayscale(.4);transition:opacity .5s;pointer-events:none}.pc.ghost.fade{opacity:0}
 .pc.frz .gl{color:#9fd8ff!important;opacity:.9}
 .pc.frz::after{content:'❄';position:absolute;top:-2%;right:0;font-size:calc(var(--sq)*.3)}
 .pc.disc::after{content:'🌀';position:absolute;top:-2%;right:0;font-size:calc(var(--sq)*.3)}
@@ -175,12 +175,12 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px;cursor:pointer}
 .grantRow .tags{display:flex;gap:4px}.grantRow .tag{font-size:9px;border:1px solid var(--ok);color:var(--ok);border-radius:5px;padding:1px 4px}
 .grantRow button{background:none;border:1.5px solid var(--rd);color:var(--rd);border-radius:6px;font-size:10px;padding:4px 6px;cursor:pointer}
 #armCv{position:fixed;inset:0;z-index:66;pointer-events:none}
-#scan{position:fixed;inset:0;z-index:62;pointer-events:none;opacity:0;transition:opacity .2s;background:repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 26px);mix-blend-mode:screen}
+#scan{position:fixed;inset:0;z-index:62;pointer-events:none;opacity:0;transition:opacity .2s;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 26px);mix-blend-mode:screen}
 body.timestop #scan{opacity:1;animation:scanmove 1.2s linear infinite}
 @keyframes scanmove{to{background-position:0 26px}}
 body.timestop #app{filter:grayscale(1) brightness(1.12) contrast(1.05)}
-#cine{position:fixed;left:0;right:0;top:12%;z-index:67;pointer-events:none;text-align:center;opacity:0;transform:translateY(-12px)}
-#cine.go{animation:cinein 1.5s forwards}
+#cine{position:fixed;left:0;right:0;top:11%;z-index:68;pointer-events:none;text-align:center;opacity:0;transform:translateY(-12px)}
+#cine.go{animation:cinein 1.6s forwards}
 @keyframes cinein{10%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 #cine .cn{font-family:'Russo One';font-size:clamp(30px,10vw,64px);color:#fff;letter-spacing:2px;text-shadow:3px 3px 0 #000,0 0 30px currentColor}
 #cine .cs{font-family:'Russo One';font-size:12px;letter-spacing:4px;color:#b58cff;margin-bottom:4px}
@@ -222,7 +222,7 @@ body.timestop #app{filter:grayscale(1) brightness(1.12) contrast(1.05)}
 <div class="lb">Стенд — выбери сторону и карточку</div>
 <div class="sideToggle"><button id="sideW" class="on">⬜ Джостары</button><button id="sideB">⬛ Замок DIO</button></div>
 <div class="standCards" id="standCards"></div>
-<div class="nt">[i] раскрывает карточку: описание, КД и манга‑фон. Star Platinum вернулся! Скрытые стенды — эволюция или админ.</div>
+<div class="nt">[i] — описание и КД. Стенд заряжается N твоих ходов (КД), затем активируется ходом короля. Star Platinum и The World — доп. ход; C‑Moon/SCR готовы сразу после эволюции.</div>
 </div>
 
 <div class="screen" id="scr-set">
@@ -287,7 +287,7 @@ body.timestop #app{filter:grayscale(1) brightness(1.12) contrast(1.05)}
 <div class="ov" id="mCard"><div class="pnl"><div class="tt">Paisley Park</div><div class="ss">Выбери карту:</div><div class="op" id="cardO"></div></div></div>
 <div class="ov" id="mOver"><div class="pnl" id="overP"><div class="tt" id="oT" style="font-size:26px">ШАХ И МАТ!</div><div class="ss" id="oS" style="font-size:14px;color:#fff"></div><div class="ss" id="oQ"></div>
 <div style="display:flex;gap:8px"><button class="btn" id="oAgain"><span>🔄 Ещё</span></button><button class="btn gh" id="oMenu"><span>⚙ Меню</span></button></div></div></div>
-<div class="ov" id="mHelp"><div class="pnl"><div class="tt">Как играть</div><div id="helpRows"></div><div class="nt">Ход королём = стенд. Star Platinum — ORA‑rush + доп. ход и Star Finger. The World — стоп‑кадр ч/б + доп. ход. Crazy Diamond — стены 🧱. Silver Chariot — радиус +2, 3 юза → 🏹 → SCR. Whitesnake 🌀 → пешка; 7 убийств → 👶 → C‑Moon; 20 ходов → 🌀 → MiH. Killer Queen — 💀 SHA. GER — откат 2 ходов. King Crimson — 2 хода без взятий.</div><button class="btn wd" id="hClose"><span>Понятно!</span></button></div></div>
+<div class="ov" id="mHelp"><div class="pnl"><div class="tt">Как играть</div><div id="helpRows"></div><div class="nt">Стенд заряжается КД твоих ходов, затем ход королём активирует его с анимацией. Star Platinum — ORA‑rush + доп. ход + Star Finger. The World — стоп‑кадр ч/б + доп. ход. Crazy Diamond — стены 🧱. Silver Chariot — радиус +2, 3 юза → 🏹 → SCR. Whitesnake 🌀 → пешка; 7 убийств → 👶 → C‑Moon; 20 ходов → 🌀 → MiH. Killer Queen — 💀 SHA. GER — откат 2 ходов. King Crimson — 2 хода без взятий.</div><button class="btn wd" id="hClose"><span>Понятно!</span></button></div></div>
 <div class="ov" id="mErr"><div class="pnl"><div class="tt" style="color:var(--rd)">Сбой модуля</div><div class="ss">Игра продолжает работать.</div><pre id="errTxt"></pre><button class="btn wd" id="errClose"><span>Продолжить</span></button><button class="btn wd gh" id="errReload"><span>🔄 Перезапустить</span></button></div></div>
 <div id="toast"></div>
 
@@ -315,7 +315,7 @@ var KP=[
 {id:'tw',n:'The World',e:'🌍',col:'#ffd75e',cr:'ZA WARUDO!',ab:'extra',ch:8,ad:'стоп‑кадр ч/б + доп. ход (КД 8)'},
 {id:'kc',n:'King Crimson',e:'👑',col:'#ff2e5f',cr:'Время стёрто!',ab:'crimson',ch:10,ad:'2 доп. хода без взятий'},
 {id:'ws',n:'Whitesnake',e:'🐍',col:'#b6ff5e',cr:'DISC!',ab:'disc',ch:8,ad:'враг 3×3 → пешка на 2 хода; 7 убийств → 👶 → C‑Moon'},
-{id:'d4c',n:'D4C',e:'🇺🇸',col:'#4f86ff',cr:'За страну!',ab:'pawns',ch:0,ad:'4 пешки, 1 раз на 15-м ходу'},
+{id:'d4c',n:'D4C',e:'🇺🇸',col:'#4f86ff',cr:'За страну!',ab:'pawns',ch:15,ad:'4 пешки, 1 раз на 15-м ходу'},
 {id:'ph',n:'Purple Haze',e:'🦠',col:'#b06bff',cr:'Вирус!',ab:'virus',ch:2,ad:'уничтожает фигуры рядом'},
 {id:'horus',n:'Horus',e:'🧊',col:'#8fe8ff',cr:'Лёд!',ab:'freezeAdj',ch:2,ad:'лёд вокруг короля + заморозка'},
 {id:'mandom',n:'Mandom',e:'🕐',col:'#ff9d4d',cr:'Откат!',ab:'mark',ch:6,ad:'метка; КД после возврата'},
@@ -325,9 +325,9 @@ var KP=[
 {id:'kq',n:'Killer Queen',e:'💣',col:'#ff6fae',cr:'KILLER QUEEN!',ab:'sha',ch:14,ad:'💀 SHA ползёт к врагу и взрывается; КД после взрыва'},
 {id:'cd',n:'Crazy Diamond',e:'💎',col:'#7fe0c4',cr:'DORA!',ab:'wall',ch:10,ad:'стенка (макс 3, конь перепрыгивает); при лимите — переставить'},
 {id:'sc',n:'Silver Chariot',e:'🗡',col:'#d8d8e8',cr:'Chariot!',ab:'chariot',ch:8,ad:'радиус короля +2 на 1 ход; 3 юза → 🏹 → SCR'},
-{id:'cm',n:'C‑Moon',e:'🌙',col:'#7cffcb',cr:'Гравитация!',ab:'cmoon',ch:15,hidden:true,ad:'2 хода врага ходят в 1 сторону; 20 ходов → 🌀 → MiH'},
+{id:'cm',n:'C‑Moon',e:'🌙',col:'#7cffcb',cr:'Гравитация!',ab:'cmoon',ch:15,hidden:true,ready:true,ad:'2 хода врага ходят в 1 сторону; 20 ходов → 🌀 → MiH'},
 {id:'mih',n:'Made in Heaven',e:'⏩',col:'#9fd8ff',cr:'MADE IN HEAVEN!',ab:'mih',ch:12,hidden:true,ad:'пассивка радиус +1/4 хода; активка: 2 случайные фигуры врага'},
-{id:'scr',n:'SCR',e:'🎭',col:'#c06bff',cr:'Requiem!',ab:'soul',ch:20,hidden:true,ad:'Подмена душ: меняет правила хода 2 вражеских фигур'}];
+{id:'scr',n:'SCR',e:'🎭',col:'#c06bff',cr:'Requiem!',ab:'soul',ch:20,hidden:true,ready:true,ad:'Подмена душ: меняет правила хода 2 вражеских фигур'}];
 var VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
 var WQ={w:['— Яре-яре дайз…','— Причина поражения — гнев.','— УРААА!'],b:['— KONO DIO DA!','— Бесполезно!','— Время стёрто.']};
 var TST={undo:'♾️ GER откат!',revive:'🐞 Вернулась!',swap:'🧶 Обмен!',freeze:'❄️ Заморозка!',bubble:'🫧 Пузырь!',pull:'✋ Star Finger!',clone:'💋 Клон!',portal:'🤐 Star Finger!',extra:'⚡ Доп. ход!',disc:'🐍 DISC!',pawns:'🇺🇸 Пешки!',virus:'🦠 Вирус!',freezeAdj:'🧊 Лёд!',mark:'🕐 Откат!',block:'🃏 Блок!',cards2:'🏞️ Карта!',mine:'🌦️ Поле!',crimson:'👑 2 хода!',mih:'⏩ MiH!',sha:'💀 SHA!',wall:'💎 Стенка!',chariot:'🗡 Радиус!',cmoon:'🌙 Направление!',soul:'🎭 Души!'};
@@ -489,7 +489,7 @@ else if(kind==='cards2'){if(pr){var fr=adjF(kt);if(fr.length){var sq2=fr[(Math.r
 if(!ok)return null;
 if(ok!=='p'){if(!skipCd)rdy[c]=mc[c]+KS(c).ch;if(!silent&&!forceKind)N.send({t:'ab',k:kind,a:pr?pr.a:undefined,b:pr?pr.b:undefined,t2:pr?pr.t:undefined,mv:pr&&pr.move?1:undefined});}
 var fxId=forceKind?idForKind(forceKind):kings[c];
-if(ok!=='p'){FX.play(fxId,kt);S.standById(fxId,kind);if(!silent){vib(40);cry(kt,KS(c).cr,c===B,false);toast(TST[kind]||'Стенд!');}}
+if(ok!=='p'){FX.play(fxId,kt);if(window.cine)window.cine(fxId,kt);S.standById(fxId,kind);if(!silent){vib(40);cry(kt,KS(c).cr,c===B,false);toast(TST[kind]||'Стенд!');}}
 else if(!silent)toast(pMsg(kind));
 if(ok!=='p')rebuild();rCaps();hl();
 return ex?'ex':ok;}
@@ -555,7 +555,8 @@ if(isDraw){t='НИЧЬЯ';s='Недостаточно фигур или пат';
 else{t=ttl||'ШАХ И МАТ!';var k=KS(wc);s=force?(k.e+' '+k.n+': поле пустеет — ШАХ И МАТ!'):((wc===W?'Белые (Джостары)':'Чёрные (Замок DIO)')+' побеждают!');q=k.e+' '+k.n+': «'+k.cr+'» '+WQ[wc][(Math.random()*WQ[wc].length)|0];won=(mode!=='bot'||wc!==botC);addStat(won?'w':'l');}
 $('oT').textContent=t;$('oS').textContent=s;$('oQ').textContent=q;$('mOver').classList.add('show');
 if(!isDraw){for(i=0;i<14;i++){var e=document.createElement('span');e.className='cf';e.textContent=['🌟','💥','⚡','✨'][(Math.random()*4)|0];e.style.cssText='position:absolute;top:-20px;left:'+(4+Math.random()*92)+'%;font-size:20px;animation:ca 2s forwards';pnl.appendChild(e);}if(won){S.event('win');vib(120);}else{S.event('lose');vib(200);}}}
-function newGame(){game={board:initBoard(),turn:W,cs:{wK:1,wQ:1,bK:1,bQ:1},ep:null,last:null};hist=[];caps={w:[],b:[]};sel=null;tgt=[];over=false;lock=false;pend=null;log=[];mc={w:0,b:0};rdy={w:0,b:0};frozen={};marks={w:null,b:null};clones={w:null,b:null};mines={};iceField={};walls={};wallOwn={};markers={};sha=null;scTemp={w:0,b:0};scUses={w:0,b:0};cmTurns={w:0,b:0};mihGrow={w:0,b:0};dirLock=null;chain=0;chainOwner=null;chainNoCap=false;killCount={w:0,b:0};d4cUsed=false;bubble=null;buildSquares();rebuild();rCaps();hl();banner();info0();requestAnimationFrame(sizes);if(mode==='bot'&&botC===W)sched();}
+function initialRdy(c){var k=KS(c);return k.ready?0:k.ch;}
+function newGame(){game={board:initBoard(),turn:W,cs:{wK:1,wQ:1,bK:1,bQ:1},ep:null,last:null};hist=[];caps={w:[],b:[]};sel=null;tgt=[];over=false;lock=false;pend=null;log=[];mc={w:0,b:0};rdy={w:initialRdy(W),b:initialRdy(B)};frozen={};marks={w:null,b:null};clones={w:null,b:null};mines={};iceField={};walls={};wallOwn={};markers={};sha=null;scTemp={w:0,b:0};scUses={w:0,b:0};cmTurns={w:0,b:0};mihGrow={w:0,b:0};dirLock=null;chain=0;chainOwner=null;chainNoCap=false;killCount={w:0,b:0};d4cUsed=false;bubble=null;buildSquares();rebuild();rCaps();hl();banner();info0();requestAnimationFrame(sizes);if(mode==='bot'&&botC===W)sched();}
 function startOff(){orient=(mode==='bot')?huC:W;newGame();}
 var TG=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null,CS=null;
 function csSet(k,v){try{if(CS)CS.setItem(k,JSON.stringify(v),function(){});else localStorage.setItem('jc_'+k,JSON.stringify(v));}catch(e){}}
@@ -730,18 +731,21 @@ ctx.globalAlpha=1;
 if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight);}}
 FX.spark=function(sq){var b=bXY(sq);sparks(b.x,b.y,'#ffe08a',10,3);start();};
 FX.play=function(id,sq){var b=bXY(sq==null?0:sq),x=b.x,y=b.y;
-if(id==='tw'){filt('fx-invert',700);flash('#ffd75e',.5,180);ring(b.cx,b.cy,'#ffd75e',3);sparks(x,y,'#ffd75e',26,5);clock(b.cx,b.cy,'#ffd75e',1);text('ZA WARUDO!','#ffd75e');shake();}
-else if(id==='sp'){flash('#7b5cff',.35,140);for(var i=0;i<7;i++)(function(j){setTimeout(function(){var px=b.cx+(Math.random()-.5)*b.w*.7,py=b.cy+(Math.random()-.5)*b.w*.7;punch(px,py,'#7b5cff');sparks(px,py,'#b9a6ff',10,6);shake();},j*65);})(i);text('ORA ORA ORA!','#7b5cff');}
-else if(id==='mih'){filt('fx-hue',1200);speed('#9fd8ff',40);clock(b.cx,b.cy,'#9fd8ff',6);flash('#ffffff',.7,220);text('MADE IN HEAVEN','#9fd8ff');}
-else if(id==='kc'){filt('fx-red',600);glitch(24);flash('#ff2e5f',.4,160);text('KING CRIMSON','#ff2e5f');shake();}
-else if(id==='cd'){flash('#7fe0c4',.4,160);ring(x,y,'#7fe0c4',2);shards(x,y,'#7fe0c4',12);text('CRAZY DIAMOND','#7fe0c4');shake();}
-else if(id==='sc'){speed('#d8d8e8',20);sparks(x,y,'#d8d8e8',18,5);text('SILVER CHARIOT','#d8d8e8');}
-else if(id==='scr'){filt('fx-hue',900);ring(b.cx,b.cy,'#c06bff',4);mist(x,y,'#c06bff',10);text('REQUIEM','#c06bff');}
-else if(id==='kq'){flash('#ff6fae',.6,180);ring(x,y,'#ff6fae',3);sparks(x,y,'#ff6fae',34,6);shards(x,y,'#ffd75e',12);filt('fx-red',300);text('KILLER QUEEN!','#ff6fae');shake();}
-else if(id==='horus'){flash('#8fe8ff',.45,200);ring(x,y,'#8fe8ff',3);snow(x,y,26);shards(x,y,'#8fe8ff',14);text('HORUS — ICE!','#8fe8ff');shake();}
-else if(id==='ger'){filt('fx-hue',700);ring(x,y,'#c06bff',4);sparks(x,y,'#c06bff',20,3);text('GER','#c06bff');}
-else if(id==='ge'){sparks(x,y,'#8bd34a',24,3);mist(x,y,'#8bd34a',6);text('DORARARA!','#8bd34a');}
-else if(id==='sf'){thread(x,y,'#4dd0e1',8);sparks(x,y,'#4dd0e1',12,3);text('STONE FREE','#4dd0e1');}
-else if(id==='tusk'){ring(x,y,'#ffb347',3);sparks(x,y,'#ffb347',18,4);text('TUSK ACT4','#ffb347');}
-else if(id==='sw'){sparks(x,y,'#6fb7ff',16,3);text('SOFT & WET','#6fb7ff');}
-else if(id==='hand'){glitch(10);sparks(x,y,'#9fb2c8',16,4);
+if(id==='tw'){flash('#ffd75e',.5,180);ring(b.cx,b.cy,'#ffd75e',3);sparks(x,y,'#ffd75e',26,5);clock(b.cx,b.cy,'#ffd75e',1);shake();}
+else if(id==='sp'){flash('#7b5cff',.35,140);for(var i=0;i<7;i++)(function(j){setTimeout(function(){var px=b.cx+(Math.random()-.5)*b.w*.7,py=b.cy+(Math.random()-.5)*b.w*.7;punch(px,py,'#7b5cff');sparks(px,py,'#b9a6ff',10,6);shake();},j*65);})(i);}
+else if(id==='mih'){filt('fx-hue',1200);speed('#9fd8ff',40);clock(b.cx,b.cy,'#9fd8ff',6);flash('#ffffff',.7,220);}
+else if(id==='kc'){filt('fx-red',600);glitch(24);flash('#ff2e5f',.4,160);shake();}
+else if(id==='cd'){flash('#7fe0c4',.4,160);ring(x,y,'#7fe0c4',2);shards(x,y,'#7fe0c4',12);shake();}
+else if(id==='sc'){speed('#d8d8e8',20);sparks(x,y,'#d8d8e8',18,5);}
+else if(id==='scr'){filt('fx-hue',900);ring(b.cx,b.cy,'#c06bff',4);mist(x,y,'#c06bff',10);}
+else if(id==='kq'){flash('#ff6fae',.6,180);ring(x,y,'#ff6fae',3);sparks(x,y,'#ff6fae',34,6);shards(x,y,'#ffd75e',12);filt('fx-red',300);shake();}
+else if(id==='horus'){flash('#8fe8ff',.45,200);ring(x,y,'#8fe8ff',3);snow(x,y,26);shards(x,y,'#8fe8ff',14);shake();}
+else if(id==='ger'){filt('fx-hue',700);ring(x,y,'#c06bff',4);sparks(x,y,'#c06bff',20,3);}
+else if(id==='ge'){sparks(x,y,'#8bd34a',24,3);mist(x,y,'#8bd34a',6);}
+else if(id==='sf'){thread(x,y,'#4dd0e1',8);sparks(x,y,'#4dd0e1',12,3);}
+else if(id==='tusk'){ring(x,y,'#ffb347',3);sparks(x,y,'#ffb347',18,4);}
+else if(id==='sw'){sparks(x,y,'#6fb7ff',16,3);}
+else if(id==='hand'){glitch(10);sparks(x,y,'#9fb2c8',16,4);flash('#000',.4,140);shake();}
+else if(id==='kiss'){sparks(x,y,'#ff6fae',18,3);}
+else if(id==='sticky'){thread(x,y,'#7fe0c4',6);flash('#7fe0c4',.25,120);}
+else if(id==='cm'){filt
