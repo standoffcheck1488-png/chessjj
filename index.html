@@ -36,6 +36,7 @@ header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start
 #cdRow{display:flex;gap:6px;margin:4px 0}
 .cdc{flex:1;text-align:center;font-weight:800;font-size:10px;padding:5px 4px;border-radius:8px;border:1.5px solid var(--ln);background:rgba(0,0,0,.25);color:#b79ade}
 .cdc.ready{border-color:var(--ok);color:var(--ok)}.cdc.act{border-color:var(--mg);color:var(--mg);animation:pb 1s infinite}
+.cdc.off{opacity:.6;border-style:dashed}
 #pickBar{display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,rgba(123,92,255,.24),rgba(255,111,174,.16));border:2px solid var(--vio);border-radius:11px;padding:8px 10px;margin:6px 0}
 #pickBar .pt{flex:1;font-weight:800;font-size:11px;color:var(--g2);line-height:1.3}
 #pickBar button{background:none;border:1.5px solid var(--rd);color:var(--rd);border-radius:8px;font-weight:800;font-size:10px;padding:6px 9px;cursor:pointer}
@@ -219,7 +220,7 @@ body.timestop #scan{opacity:1;animation:scm 1.1s linear infinite}@keyframes scm{
 <div class="lb">Стенд — выбери сторону и карточку</div>
 <div class="sideT"><button id="sideW" class="on">⬜ Джостары</button><button id="sideB">⬛ Замок DIO</button></div>
 <div class="grid2" id="standCards"></div>
-<div class="nt">🎯 = ручной выбор цели. Стенд срабатывает ходом королём ИЛИ кнопкой ⚡ СТЕНД.</div>
+<div class="nt">🎯 = ручной выбор цели. Стенд срабатывает ходом королём ИЛИ кнопкой ⚡ СТЕНД. Бот стендами не пользуется.</div>
 </div>
 
 <div class="screen" id="scr-set">
@@ -235,6 +236,7 @@ body.timestop #scan{opacity:1;animation:scm 1.1s linear infinite}@keyframes scm{
 <div class="lb">Сторона и сложность (бот)</div>
 <div class="sg" id="sgSide"><button data-v="w" class="on">Белые</button><button data-v="b">Чёрные</button></div>
 <div class="sg" id="sgLvl" style="margin-top:6px"><button data-v="0">😴 Легко</button><button data-v="1" class="on">⭐ Средне</button><button data-v="2">🔥 Сложно</button></div>
+<div class="nt">🤖 Бот играет только шахматами — стенды у него отключены. Стенды есть у тебя, у обоих игроков на одном устройстве и в игре с другом.</div>
 <div class="lb">Тема</div><div class="sg" id="sgTheme"><button data-v="" class="on">🌌 Тёмная</button><button data-v="t-light">☀️ Светлая</button><button data-v="t-neon">💠 Неон</button><button data-v="t-blood">🩸 Кровавая</button></div>
 <div class="lb">Стиль доски</div><div class="sg" id="sgStyle"><button data-v="" class="on">JoJo</button><button data-v="s-green">Green</button><button data-v="s-sand">SBR</button><button data-v="s-ocean">Ocean</button></div>
 <div class="lb">Акцент</div><div class="sw" id="swatch"></div>
@@ -268,8 +270,8 @@ body.timestop #scan{opacity:1;animation:scm 1.1s linear infinite}@keyframes scm{
 
 <div id="tabs"><button data-s="scr-game" class="on">♟ Игра</button><button data-s="scr-friends">👥 Друзья</button><button data-s="scr-skins">🎨 Скины</button><button data-s="scr-set">⚙️ Ещё</button></div>
 
-<div class="ov" id="mVer"><div class="pnl"><div class="logo">STAND<br>CHESS</div><div class="vt" id="verBig">v1.2.0</div>
-<div class="feat">⚡ Стенд срабатывает <b>ходом королём</b> или кнопкой <b>⚡ СТЕНД</b>.<br>🎯 Space Trucking, Mandom, Kiss, Crazy Diamond, Stone Free, SCR — цель выбираешь сам.<br>🃏 Заблокированного нельзя съесть, значок исчезает по таймеру.<br>🌀 Whitesnake делает пешкой ровно на 2 хода врага.<br>💋 Клоны ходят и телепортируют оригинал.<br>🔊 Звук включён — кнопка сверху глушит всё.</div>
+<div class="ov" id="mVer"><div class="pnl"><div class="logo">STAND<br>CHESS</div><div class="vt" id="verBig">v1.2.1</div>
+<div class="feat">🤖 <b>Бот больше не активирует стенды</b> — чистые шахматы против тебя.<br>⚡ Твой стенд срабатывает ходом королём или кнопкой <b>⚡ СТЕНД</b>.<br>🎯 Space Trucking, Mandom, Kiss, Crazy Diamond, Stone Free, SCR — цель выбираешь сам.<br>🃏 Заблокированного нельзя съесть, значок исчезает по таймеру.<br>💋 Клоны ходят и телепортируют оригинал.</div>
 <button class="btn wd" id="verPlay"><span>▶ ИГРАТЬ</span></button></div></div>
 <div class="ov" id="mInv"><div class="pnl"><div class="tt" style="color:var(--inf)">⚔ Вызов!</div><div class="ss" id="invName"></div>
 <div style="display:flex;gap:8px"><button class="btn" id="invAccept"><span>✅ Принять</span></button><button class="btn gh" id="invDecline"><span>✖ Отказать</span></button></div></div></div>
@@ -278,13 +280,13 @@ body.timestop #scan{opacity:1;animation:scm 1.1s linear infinite}@keyframes scm{
 <div class="ov" id="mOver"><div class="pnl" id="overP"><div class="tt" id="oT" style="font-size:26px">ШАХ И МАТ!</div><div class="ss" id="oS" style="font-size:14px;color:#fff"></div><div class="ss" id="oQ"></div>
 <div style="display:flex;gap:8px"><button class="btn" id="oAgain"><span>🔄 Ещё</span></button><button class="btn gh" id="oMenu"><span>⚙ Меню</span></button></div></div></div>
 <div class="ov" id="mHelp"><div class="pnl"><div class="tt">Как играть</div><div id="helpRows"></div>
-<div class="nt">Стенд заряжается КД твоих ходов. Готов — походи королём или жми ⚡ СТЕНД. Стенды с 🎯 подсвечивают цели розовым, отмена всегда доступна. Короля съесть нельзя.</div>
+<div class="nt">Стенд заряжается КД твоих ходов. Готов — походи королём или жми ⚡ СТЕНД. Стенды с 🎯 подсвечивают цели розовым, отмена всегда доступна. Короля съесть нельзя. Бот стендами не пользуется.</div>
 <button class="btn wd" id="hClose"><span>Понятно!</span></button></div></div>
 <div id="toast"></div>
 
 <script>
 'use strict';
-var VERSION='v1.2.0';
+var VERSION='v1.2.1';
 function $(i){return document.getElementById(i);}
 function safe(f,l){try{f();}catch(e){if(window.console)console.warn(l,e);}}
 var W='w',B='b',BOT='Chessjj_bot';
@@ -333,6 +335,7 @@ var sqE={},pcE={},friends=[],online={},grants={skins:0,sounds:0,stands:0};
 var S={ev:function(){},stand:function(){},unlock:function(){}};
 var FX={play:function(){},spark:function(){},burst:function(){},trail:function(){},aura:function(){}};
 var NET={send:function(){},clean:function(){},stop:function(){},on:function(){return false;},my:function(){return null;},status:function(){},grant:function(){},watch:function(){},unwatch:function(){},challenge:function(){},share:function(){},refresh:function(){}};
+function botOff(c){return mode==='bot'&&c===botC;}
 function KS(c){for(var i=0;i<KP.length;i++)if(KP[i].id===kings[c])return KP[i];return KP[0];}
 function HF(){for(var i=0;i<HEROES.length;i++)if(HEROES[i].id===hero)return HEROES[i];return HEROES[0];}
 function GF(t){return t==='k'?null:SKINS[skin].g[t];}
@@ -444,7 +447,8 @@ e.classList.toggle('blk',blk(p));
 e.classList.toggle('disc',!!(p.disc&&p.disc.until>hist.length));
 e.classList.toggle('cl',!!p.clone);
 e.classList.toggle('bub',!!(bub&&bub.id===p.id));}}
-function rdyMark(){[W,B].forEach(function(c){var k=fk(G.board,c);if(k<0)return;var e=pcE[G.board[k].id];if(e)e.classList.toggle('rdy',ready(c)&&!over);});}
+function rdyMark(){[W,B].forEach(function(c){var k=fk(G.board,c);if(k<0)return;var e=pcE[G.board[k].id];
+if(e)e.classList.toggle('rdy',ready(c)&&!over&&!botOff(c));});}
 function coords(){var sh=$('shell');if(!sh||sh.querySelector('.coords'))return;
 var f=document.createElement('div');f.className='coords f';f.innerHTML='abcdefgh'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');sh.appendChild(f);
 var r=document.createElement('div');r.className='coords r';r.innerHTML='87654321'.split('').map(function(c){return '<span>'+c+'</span>';}).join('');sh.appendChild(r);}
@@ -462,15 +466,16 @@ if(sel!==null&&!pend){sqE[l2d(sel)].className+=' sel';tgt.forEach(function(m){va
 function rCaps(){var a={w:0,b:0};caps.w.forEach(function(t){a.w+=VAL[t];});caps.b.forEach(function(t){a.b+=VAL[t];});var d=a.w-a.b;
 $('cW').innerHTML=caps.w.map(function(t){return '<span class="cg cb">'+GF(t)+'</span>';}).join('')+(d>0?' <span class="adv">+'+Math.round(d/100)+'</span>':'');
 $('cB').innerHTML=caps.b.map(function(t){return '<span class="cg cw">'+GF(t)+'</span>';}).join('')+(d<0?' <span class="adv">+'+Math.round(-d/100)+'</span>':'');}
-function cdTxt(c){if(chain>0&&chainC===c)return 'Активно';if(ready(c))return 'Готово';return (rdy[c]-mc[c])+' хода';}
-function canStand(){if(over||lock||pend)return false;if(mode==='bot'&&G.turn!==huC)return false;if(mode==='net'&&(!NET.on()||G.turn!==NET.my()))return false;return ready(G.turn);}
+function cdTxt(c){if(botOff(c))return '🤖 выкл';if(chain>0&&chainC===c)return 'Активно';if(ready(c))return 'Готово';return (rdy[c]-mc[c])+' хода';}
+function canStand(){if(over||lock||pend)return false;if(botOff(G.turn))return false;
+if(mode==='net'&&(!NET.on()||G.turn!==NET.my()))return false;return ready(G.turn);}
 function ui(){var a=KS(W),b=KS(B),ea=$('cdW'),eb=$('cdB');
 ea.textContent='⬜ '+a.e+' '+cdTxt(W);eb.textContent='⬛ '+b.e+' '+cdTxt(B);
-ea.className='cdc'+(cdTxt(W)==='Готово'?' ready':cdTxt(W)==='Активно'?' act':'');
-eb.className='cdc'+(cdTxt(B)==='Готово'?' ready':cdTxt(B)==='Активно'?' act':'');
+ea.className='cdc'+(botOff(W)?' off':cdTxt(W)==='Готово'?' ready':cdTxt(W)==='Активно'?' act':'');
+eb.className='cdc'+(botOff(B)?' off':cdTxt(B)==='Готово'?' ready':cdTxt(B)==='Активно'?' act':'');
 var sb=$('standBtn'),k=KS(G.turn),ok=canStand();
 sb.classList.toggle('ready',ok);sb.classList.toggle('dis',!ok&&!pend);
-sb.querySelector('span').innerHTML=(ok?'⚡ ':'🔒 ')+k.e+' СТЕНД<small>'+(ready(G.turn)?'ГОТОВ · КД '+k.ch:'заряд '+Math.max(0,rdy[G.turn]-mc[G.turn]))+'</small>';
+sb.querySelector('span').innerHTML=(ok?'⚡ ':'🔒 ')+k.e+' СТЕНД<small>'+(botOff(G.turn)?'у бота выключен':ready(G.turn)?'ГОТОВ · КД '+k.ch:'заряд '+Math.max(0,rdy[G.turn]-mc[G.turn]))+'</small>';
 $('pW').classList.toggle('on',G.turn===W&&!over);$('pB').classList.toggle('on',G.turn===B&&!over);
 var t;
 if(pend)t='🎯 Выбор цели стенда';
@@ -483,13 +488,12 @@ $('turnLine').textContent=t;
 $('mChip').textContent=mode==='bot'?'🤖 '+['Легко','Средне','Сложно'][lvl]:mode==='local'?'📱 Вдвоём':'🌐 Сеть'+(NET.on()?' ✓':' …');
 $('undoB').classList.toggle('dis',mode==='net'||!!pend);}
 function info0(){$('sinfo').innerHTML='Короли: '+KS(W).e+' '+KS(W).n+' ⚔ '+KS(B).e+' '+KS(B).n;}
-function infoP(c,t){if(t==='k'){var s=KS(c);$('sinfo').innerHTML=s.e+' <b>'+s.n+'</b>: '+s.ad;}else $('sinfo').innerHTML=GF(t)+' '+ROLE[t]+' — '+HINT[t];}
+function infoP(c,t){if(t==='k'){var s=KS(c);$('sinfo').innerHTML=s.e+' <b>'+s.n+'</b>: '+(botOff(c)?'бот играет без стенда':s.ad);}else $('sinfo').innerHTML=GF(t)+' '+ROLE[t]+' — '+HINT[t];}
 function cry(sq,tx,red){if(sq<0)return;var d=l2d(sq),s=document.createElement('div');s.className='cry'+(red?' red':'');s.textContent=tx;
 s.style.left=((d&7)+.5)*12.5+'%';s.style.top=((d>>3)+.5)*12.5+'%';$('pieces').appendChild(s);
 setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},950);}
 var tT=0;function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){e.classList.remove('show');},2300);}
 function vib(p){if(!vibOn)return;try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback){Telegram.WebApp.HapticFeedback.impactOccurred(p>=80?'heavy':p>=30?'medium':'light');}if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-function lastMove(c){for(var i=log.length-1;i>=0;i--)if(log[i].c===c)return log[i];return null;}
 function kill(sq,by){var p=G.board[sq];if(!p||p.t==='k'||blk(p)||p.clone)return false;
 G.board[sq]=null;caps[by].push(p.t);kills[by]++;
 var e=pcE[p.id];if(e){e.className+=' die';setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},320);delete pcE[p.id];}
@@ -536,7 +540,8 @@ function hidePick(){$('pickBar').hidden=true;hl();ui();}
 function endTurn(c){G.turn=c===W?B:W;sel=null;tgt=[];hl();ui();info0();rdyMark();
 if(mode==='bot'&&G.turn===botC)sched();else setLock(false);}
 function cancelPick(){if(!pend)return;var fk2=pend.fromKing,c=pend.c;pend=null;hidePick();toast('Отменено');if(fk2)endTurn(c);}
-function beginStand(c,fromKing){var kind=KS(c).ab;
+function beginStand(c,fromKing){if(botOff(c)){if(fromKing)endTurn(c);return;}
+var kind=KS(c).ab;
 if(kind==='cards'){showCards(c,function(t){finish(c,'cards',{t:t},fromKing);});return;}
 if(KS(c).tg){var pa={c:c,kind:kind,step:1,a:null,fromKing:!!fromKing};pa.valid=validFor(pa);
 if(!pa.valid.length){toast('Нет доступных целей');if(fromKing)endTurn(c);return;}
@@ -602,14 +607,6 @@ safe(function(){FX.play(kings[c],kt);FX.aura(kt,KS(c).col);if(window.cine)window
 S.stand(kings[c],kind);vib(45);cry(kt,KS(c).cr,c===B);toast(TST[kind]||'Стенд!');
 rebuild();rCaps();hl();info0();
 if(fromKing)endTurn(c);else{ui();rdyMark();}}
-function autoStand(c){var kind=KS(c).ab,pr=null;
-if(KS(c).tg){var pa={c:c,kind:kind,step:1,a:null},v=validFor(pa);if(!v.length)return;var a=pick(v);
-if(kind==='clone'&&clones[c]&&G.board[clones[c].sq]&&G.board[clones[c].sq].clone)pr={pull:1};
-else if(kind==='swap'||kind==='portal'||kind==='soul'||kind==='clone'){pa.a=a;pa.step=2;var v2=validFor(pa);if(!v2.length)return;pr={a:a,b:pick(v2)};}
-else if(kind==='wall'){var mw=myWalls(c);if(mw.length>=3){pa.a=a;pa.step=2;var v3=validFor(pa);if(!v3.length)return;pr={a:a,b:pick(v3),move:1};}else pr={b:a};}
-else pr={b:a};}
-if(kind==='cards')pr={t:['q','r','b','n'][(Math.random()*4)|0]};
-finish(c,kind,pr,false);}
 function snap(){var b=G.board.map(function(p){if(!p)return null;var o={};for(var k in p)o[k]=p[k];return o;});
 return{board:b,turn:G.turn,cs:{wK:G.cs.wK,wQ:G.cs.wQ,bK:G.cs.bK,bQ:G.cs.bQ},ep:G.ep,last:G.last};}
 function cp(o){var r={};for(var k in o)r[k]=o[k];return r;}
@@ -639,9 +636,10 @@ if(mk.k==='arrow'){kings[col]='scr';rdy[col]=mc[col];toast('🎭 Эволюци�
 else if(mk.k==='baby'){kings[col]='cm';rdy[col]=mc[col];cmT[col]=0;toast('🌙 Эволюция → C-Moon!');}
 else if(mk.k==='sing'){kings[col]='mih';rdy[col]=mc[col];toast('⏩ Эволюция → Made in Heaven!');}
 labels();rebuild();safe(function(){FX.aura(m.to,KS(col).col);if(window.cine)window.cine(kings[col],m.to);},'fx');}
+if(!botOff(col)){
 if(kings[col]==='ws'&&kills[col]>=7&&!hasMark('baby',col))spawnMark('baby',col);
 if(kings[col]==='cm'){cmT[col]++;if(cmT[col]>=20&&!hasMark('sing',col))spawnMark('sing',col);}
-if(kings[col]==='mih'&&mc[col]%4===0)grow[col]=Math.min(3,grow[col]+1);
+if(kings[col]==='mih'&&mc[col]%4===0)grow[col]=Math.min(3,grow[col]+1);}
 if(scT[col]&&hist.length>=scT[col])scT[col]=0;
 safe(stepSHA,'sha');
 if(cq){S.ev('cap');vib(40);}else{S.ev('move');vib(12);}
@@ -654,13 +652,15 @@ if(!resp.length){over=true;setLock(false);rdyMark();ui();if(chk)endGame(G.turn==
 if(insuf(G)){over=true;setLock(false);rdyMark();ui();endGame(null,null,true);return;}
 if(chain>0&&col===chainC){chain--;if(chain===0)noCap=false;G.turn=col;ui();hl();rdyMark();setLock(false);return;}
 if(extra[col]>0){extra[col]--;G.turn=col;toast('⚡ Дополнительный ход!');ui();hl();rdyMark();setLock(false);return;}
-var isBot=(col===botC&&mode==='bot');
-if(wasKing&&!isBot&&ready(col)&&!net&&chain===0){beginStand(col,true);if(pend){G.turn=col;setLock(false);ui();return;}if(extra[col]>0||chain>0){G.turn=col;ui();hl();rdyMark();setLock(false);return;}endTurn(col);return;}
+if(wasKing&&!botOff(col)&&ready(col)&&!net&&chain===0){beginStand(col,true);
+if(pend){G.turn=col;setLock(false);ui();return;}
+if(extra[col]>0||chain>0){G.turn=col;ui();hl();rdyMark();setLock(false);return;}
+endTurn(col);return;}
 if(mode==='bot'&&G.turn===botC)sched();else setLock(false);
 }catch(e){if(window.console)console.warn(e);setLock(false);safe(function(){rebuild();rCaps();hl();ui();},'rec');}}
 function sched(){setLock(true);ui();clearTimeout(botT);
-botT=setTimeout(function(){if(ready(botC)&&!over)safe(function(){autoStand(botC);},'bs');
-var m=null;safe(function(){m=botMove();},'bp');if(m)play(m,false);else{setLock(false);ui();}},470);}
+botT=setTimeout(function(){var m=null;safe(function(){m=botMove();},'bp');
+if(m)play(m,false);else{setLock(false);ui();}},470);}
 setInterval(function(){if(lock&&lockAt&&Date.now()-lockAt>2800){setLock(false);ui();}},900);
 function tap(d){S.unlock();if(over)return;var sq=d2l(d);
 if(pend){pickTap(sq);return;}
@@ -771,7 +771,6 @@ $('admGrant').onclick=function(){var id=$('admTarget').value.trim();if(!/^u[a-z0
 var r=registry();r[id]={skins:aSel.skins,sounds:aSel.sounds,stands:aSel.stands};setRegistry(r);NET.grant(id,r[id]);
 if(id===UID)applyGrants(r[id]);renderGrants();toast('✅ Выдано '+id);};
 try{if(sessionStorage.getItem('jc_adm')==='1'){$('admLogin').hidden=true;$('admPanel').hidden=false;renderGrants();}}catch(e){}}
-/* ===== SOUND: independent, initialised first ===== */
 var AC=null,SND={},LOC={};
 var EV=['move','cap','check','win','lose','draw','select','promo'];
 function ac(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
@@ -838,11 +837,11 @@ sf.onchange=function(){var f=this.files,ok=0;for(var i=0;i<f.length;i++){var n=m
 if(br)br.onclick=function(){Object.keys(SND).forEach(function(n){if(!SND[n].loc)SND[n]={ok:0};});loadFiles();renderSnd();toast('Ищу файлы…');};
 ['pointerdown','touchstart','click','keydown'].forEach(function(ev){document.addEventListener(ev,ac,{passive:true});});}
 function initUI(){
-$('verChip').textContent=VERSION;$('verBig').textContent=VERSION;$('verLine').textContent='Версия: '+VERSION+' · JoJo Stand Chess';
+$('verChip').textContent=VERSION;$('verBig').textContent=VERSION;$('verLine').textContent='Версия: '+VERSION+' · бот без стендов';
 var tb=document.querySelectorAll('#tabs button');for(var i=0;i<tb.length;i++)(function(b){b.onclick=function(){showScr(b.getAttribute('data-s'));vib(8);};})(tb[i]);
 $('board').addEventListener('click',function(e){var s=e.target.closest('.sq');if(s)tap(+s.getAttribute('data-d'));});
 window.addEventListener('resize',sizes);
-$('standBtn').onclick=function(){S.unlock();if(pend){cancelPick();return;}if(!canStand()){toast('Стенд не готов');return;}beginStand(G.turn,false);};
+$('standBtn').onclick=function(){S.unlock();if(pend){cancelPick();return;}if(!canStand()){toast(botOff(G.turn)?'У бота стенды выключены':'Стенд не готов');return;}beginStand(G.turn,false);};
 $('pickCancel').onclick=cancelPick;
 $('verPlay').onclick=function(){$('mVer').classList.remove('show');S.unlock();S.ev('select');};
 $('sideW').onclick=function(){side='w';$('sideW').classList.add('on');$('sideB').classList.remove('on');buildCards();};
@@ -963,4 +962,6 @@ FX.spark=function(sq){var b=xy(sq);sp(b.x,b.y,'#ffe08a',10,3);go();};
 FX.aura=function(sq,c){if(sq<0)return;var b=xy(sq);shock(b.x,b.y,c||'#b58cff');ring(b.x,b.y,c||'#b58cff',3);sp(b.x,b.y,'#fff',14,3.4);go();};
 FX.play=function(id,sq){var b=xy(sq==null?0:sq),x=b.x,y=b.y;
 if(id==='tw'){flash('#ffd75e',.5,180);ring(b.cx,b.cy,'#ffd75e',4);shock(x,y,'#ffd75e');sp(x,y,'#ffd75e',30,5.5);clock(b.cx,b.cy,'#ffd75e',1);shake();}
-else if(id==='sp'){fla
+else if(id==='sp'){flash('#7b5cff',.34,140);shock(x,y,'#b9a6ff');for(var i=0;i<10;i++)(function(j){setTimeout(function(){var px=b.cx+(Math.random()-.5)*b.w*.8,py=b.cy+(Math.random()-.5)*b.w*.8;punch(px,py,'#b9a6ff');sp(px,py,'#7b5cff',10,6.5);if(j%2===0)shake();},j*52);})(i);}
+else if(id==='mih'){lines('#9fd8ff',40);clock(b.cx,b.cy,'#9fd8ff',6);flash('#fff',.65,220);shock(b.cx,b.cy,'#9fd8ff');}
+else if(id==='
