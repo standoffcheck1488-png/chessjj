@@ -204,7 +204,7 @@ body.timestop #scan{opacity:1;animation:scm 1.2s linear infinite}@keyframes scm{
 <div class="introShade"></div>
 <div class="introUi">
 <div class="introLogo">STAND<br>CHESS</div>
-<div class="introVer" id="introVer">v2.6.0</div><br>
+<div class="introVer" id="introVer">v2.6.1</div><br>
 <button class="introBtn" onclick="startGame()">▶ ВОЙТИ В ИГРУ</button>
 <div class="introSkip" onclick="startGame()">пропустить ›</div>
 </div>
@@ -221,13 +221,20 @@ try{if(window.resumeAfterIntro)window.resumeAfterIntro();}catch(e){}
 function kill(){v.style.display='none';document.getElementById('introPlayer').style.background='radial-gradient(700px 500px at 50% 30%,#2a1348,#000)';}
 v.addEventListener('error',kill);setTimeout(function(){if(v.readyState<2)kill();},4500);
 var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});})();
-window.addEventListener('error',function(e){try{var t=document.getElementById('toast');if(t){t.className='show err';t.textContent='⚠ '+(e.message||'ошибка');}}catch(x){}});
+window.addEventListener('error',function(e){
+try{
+var m=(e&&e.message)?String(e.message):'';
+var ln=(e&&typeof e.lineno==='number')?e.lineno:0;
+if(!m||m==='Script error.'||m==='Script error'||ln===0)return;
+var t=document.getElementById('toast');if(t){t.className='show err';t.textContent='⚠ '+m+' :'+ln;}
+}catch(x){}
+},true);
 </script>
 
 <canvas id="fx"></canvas><div id="fxFlash"></div>
 <div id="cine"><div class="cs" id="cineSub">STAND</div><div class="cn" id="cineName">THE WORLD</div></div>
 <div id="app">
-<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.6</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
+<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.6.1</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
 <div class="hr"><button class="chip" id="muteB">🔊</button><div class="chip" id="netChip">🌐 …</div><div class="chip" id="mChip">🤖 Бот</div></div></header>
 
 <div class="screen on" id="scr-game">
@@ -325,7 +332,7 @@ window.addEventListener('error',function(e){try{var t=document.getElementById('t
 
 <script>
 'use strict';
-var VERSION='v2.6.0',BOT='Chessjj_bot';
+var VERSION='v2.6.1',BOT='Chessjj_bot';
 function $(i){return document.getElementById(i);}
 function safe(f,l){try{return f();}catch(e){if(window.console)console.warn(l,e);return null;}}
 window.resumeAfterIntro=function(){safe(function(){sizes();S.unlock();},'intro');};
@@ -993,4 +1000,4 @@ function add(o){var p={x:0,y:0,vx:0,vy:0,g:0,l:0,ttl:40,s:4,r:0,vr:0,c:'#fff',t:
 function go(){if(!run){run=true;requestAnimationFrame(loop);}}
 function flash(c,o,ms){var f=$('fxFlash');f.style.background=c;f.style.opacity=o;clearTimeout(fT);fT=setTimeout(function(){f.style.opacity=0;},ms);}
 function invFlash(ms){document.body.classList.add('tsinv');clearTimeout(ivT);ivT=setTimeout(function(){document.body.classList.remove('tsinv');},ms||140);}
-function shake(){var s=$('shell');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake'
+function shake(){var s=
