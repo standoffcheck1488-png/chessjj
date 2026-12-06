@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#12061f"><title>JoJo Stand Chess</title>
+<!-- index.html : требует fxnet.js рядом -->
 <style>
 :root{--bg:#12061f;--pn:#241040;--pn2:#1a0b2e;--ln:#5b2f8f;--g:#f5c542;--g2:#ffe08a;--gd:#7a4f00;--rd:#ff2e5f;--fg:#f3e9ff;--l1:#e8bd5f;--l2:#d8a53f;--d1:#4b2570;--d2:#3a1b58;--ok:#3ae37f;--inf:#39f0ff;--vio:#7b5cff;--ice:#8fe8ff;--mg:#ff6fae;--sq:44px}
 body.t-light{--bg:#efe7fb;--pn:#fff;--pn2:#f6f0ff;--ln:#c9b8e6;--g:#a9760a;--g2:#5c3f00;--l1:#f6e6c6;--l2:#e8d29c;--d1:#7b5aa8;--d2:#5e3f8a;--fg:#241238}
@@ -204,7 +205,7 @@ body.timestop #scan{opacity:1;animation:scm 1.2s linear infinite}@keyframes scm{
 <div class="introShade"></div>
 <div class="introUi">
 <div class="introLogo">STAND<br>CHESS</div>
-<div class="introVer" id="introVer">v2.7.0</div><br>
+<div class="introVer" id="introVer">v2.7.1</div><br>
 <button class="introBtn" onclick="startGame()">▶ ВОЙТИ В ИГРУ</button>
 <div class="introSkip" onclick="startGame()">пропустить ›</div>
 </div>
@@ -234,7 +235,7 @@ var t=document.getElementById('toast');if(t){t.className='show err';t.textConten
 <canvas id="fx"></canvas><div id="fxFlash"></div>
 <div id="cine"><div class="cs" id="cineSub">STAND</div><div class="cn" id="cineName">THE WORLD</div></div>
 <div id="app">
-<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.7</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
+<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.7.1</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
 <div class="hr"><button class="chip" id="muteB">🔊</button><div class="chip" id="netChip">🌐 …</div><div class="chip" id="mChip">🤖 Бот</div></div></header>
 
 <div class="screen on" id="scr-game">
@@ -332,7 +333,7 @@ var t=document.getElementById('toast');if(t){t.className='show err';t.textConten
 
 <script>
 'use strict';
-var VERSION='v2.7.0',BOT='Chessjj_bot';
+var VERSION='v2.7.1',BOT='Chessjj_bot';
 function $(i){return document.getElementById(i);}
 function safe(f,l){try{return f();}catch(e){if(window.console)console.warn(l,e);return null;}}
 window.resumeAfterIntro=function(){safe(function(){sizes();S.unlock();},'intro');};
@@ -368,7 +369,7 @@ var KP=[
 {id:'mih',n:'Made in Heaven',e:'⏩',col:'#9fd8ff',cr:'MADE IN HEAVEN!',ab:'mih',ch:12,hid:1,ad:'радиус +1/4 хода; убить 2 фигуры'},
 {id:'scr',n:'SCR',e:'🎭',col:'#c06bff',cr:'Requiem!',ab:'soul',ch:20,hid:1,rdy0:1,tg:1,ad:'подмена душ 2 вражеских фигур'}];
 var VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
-var TST={extra:'⚡ Дополнительный ход!',crimson:'👑 2 хода без взятий!',undo:'♾️ Откат!',revive:'🐞 Вернулась!',swap:'🧶 Обмен!',freeze:'❄️ Заморозка!',bubble:'🫧 Пузырь!',pull:'✋ Star Finger!',clone:'💋 Клон!',portal:'🤐 Портал!',disc:'🐍 DISC!',pawns:'🇺🇸 Пешки!',virus:'🦠 Вирус!',ice:'🧊 Лёд!',mark:'🕐 Метка!',block:'🃏 Блок!',cards:'🏞️ Карта!',mine:'🌦️ Поле!',sha:'💀 SHA!',wall:'💎 Стенка!',chariot:'🗡 Радиус +2!',cmoon:'🌙 Гравитация!',mih:'⏩ MiH!',soul:'🎭 Души!'};
+var TST={extra:'⚡ Дополнительный ход!',crimson:'👑 2 хода без взятий!',undo:'♾️ Откат!',revive:'🐞 Вернулась!',swap:'🧶 Обмен!',freeze:'❄️ Заморозка!',bubble:'💧 Пузырь!',pull:'✋ Star Finger!',clone:'💋 Клон!',portal:'🤐 Портал!',disc:'🐍 DISC!',pawns:'🇺🇸 Пешки!',virus:'🦠 Вирус!',ice:'🧊 Лёд!',mark:'🕐 Метка!',block:'🃏 Блок!',cards:'🏞️ Карта!',mine:'🌦️ Поле!',sha:'💀 SHA!',wall:'💎 Стенка!',chariot:'🗡 Радиус +2!',cmoon:'🌙 Гравитация!',mih:'⏩ MiH!',soul:'🎭 Души!'};
 var KN=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];
 var DG=[[1,1],[1,-1],[-1,1],[-1,-1]],OR=[[1,0],[-1,0],[0,1],[0,-1]],D8=OR.concat(DG);
 var UID=(function(){var v=null;try{v=localStorage.getItem('jc_uid');}catch(e){}if(!v){v='u'+Math.random().toString(36).slice(2,9);try{localStorage.setItem('jc_uid',v);}catch(e){}}return v;})();
@@ -982,24 +983,5 @@ var o=document.querySelectorAll('.ov.show');if(o.length)o[o.length-1].classList.
 else if(!$('scr-game').classList.contains('on'))showScr('scr-game');else TG.close();});TG.BackButton.show();}catch(e){}}
 </script>
 
-<script>
-'use strict';
-safe(function(){
-window.__fxOk=true;
-var cv=$('fx'),cx=cv.getContext('2d'),P=[],run=false,fT=0,tsT=0,zT=0,ivT=0,tsActive=false,aT=0;
-var av=$('armCv');if(!av){av=document.createElement('canvas');av.id='armCv';document.body.appendChild(av);}
-var ax=av.getContext('2d');
-var sc=$('scan');if(!sc){sc=document.createElement('div');sc.id='scan';document.body.appendChild(sc);}
-var mz=$('menace');if(!mz){mz=document.createElement('div');mz.id='menace';document.body.appendChild(mz);}
-function rs(){var d=Math.min(2,window.devicePixelRatio||1);
-cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cx.setTransform(d,0,0,d,0,0);
-av.width=innerWidth*d;av.height=innerHeight*d;av.style.width=innerWidth+'px';av.style.height=innerHeight+'px';ax.setTransform(d,0,0,d,0,0);}
-rs();window.addEventListener('resize',function(){rs();ax.clearRect(0,0,innerWidth,innerHeight);});
-function rect(){return $('board').getBoundingClientRect();}
-function xy(sq){var r=rect(),d=l2d(sq);return{x:r.left+((d&7)+.5)*r.width/8,y:r.top+((d>>3)+.5)*r.height/8,cx:r.left+r.width/2,cy:r.top+r.height/2,w:r.width};}
-function add(o){var p={x:0,y:0,vx:0,vy:0,g:0,l:0,ttl:40,s:4,r:0,vr:0,c:'#fff',t:'spark',w:2};for(var k in o)p[k]=o[k];P.push(p);if(P.length>460)P.splice(0,P.length-460);}
-function go(){if(!run){run=true;requestAnimationFrame(loop);}}
-function flash(c,o,ms){var f=$('fxFlash');f.style.background=c;f.style.opacity=o;clearTimeout(fT);fT=setTimeout(function(){f.style.opacity=0;},ms);}
-function invFlash(ms){document.body.classList.add('tsinv');clearTimeout(ivT);ivT=setTimeout(function(){document.body.classList.remove('tsinv');},ms||140);}
-function shake(){var s=$('shell');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');}
-function sp(x,y,c,n
+<script src="fxnet.js"></script>
+</body></html>
