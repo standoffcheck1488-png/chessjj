@@ -16,6 +16,16 @@ body{background:radial-gradient(1000px 460px at 50% -10%,rgba(123,92,255,.30),tr
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--vio),var(--rd));border-radius:9px;border:2px solid var(--pn2)}
 ::-webkit-scrollbar-thumb:hover{background:var(--g)}
 *{scrollbar-width:thin;scrollbar-color:var(--vio) var(--pn2)}
+#introPlayer{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+#introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.introShade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.12) 45%,rgba(0,0,0,.6) 100%)}
+.introUi{position:relative;z-index:2;text-align:center;padding:20px}
+.introLogo{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(42px,15vw,84px);color:#fff;text-shadow:4px 4px 0 #ff2e5f,8px 8px 0 rgba(0,0,0,.75);line-height:.95;letter-spacing:1px}
+.introVer{display:inline-block;margin-top:10px;font-weight:900;font-size:12px;color:#3a2300;background:linear-gradient(180deg,#ffe08a,#f5c542);padding:3px 14px;border-radius:6px;transform:skewX(-10deg)}
+.introBtn{margin-top:28px;padding:16px 44px;font-size:19px;font-weight:900;color:#fff;background:linear-gradient(45deg,#7b5cff,#ff2e5f);border:0;border-radius:50px;cursor:pointer;box-shadow:0 0 36px rgba(255,46,95,.55);letter-spacing:2px;text-transform:uppercase;animation:ipb 1.6s infinite}
+@keyframes ipb{50%{filter:brightness(1.25);box-shadow:0 0 52px rgba(255,46,95,.8)}}
+.introBtn:active{transform:scale(.95)}
+.introSkip{margin-top:14px;font-size:12px;color:#b79ade;cursor:pointer;text-decoration:underline}
 #app{max-width:560px;margin:0 auto;padding:10px 12px calc(76px + env(safe-area-inset-bottom))}
 h1{font-family:Impact,'Arial Black',sans-serif;margin:2px 0;font-size:clamp(23px,7.6vw,33px);letter-spacing:1px;text-shadow:2px 2px 0 var(--rd),4px 4px 0 rgba(0,0,0,.6)}
 header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -178,17 +188,39 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px}
 @keyframes cin{0%{opacity:0;transform:translateY(-20px) scale(.86)}12%{opacity:1;transform:translateY(0) scale(1.07)}24%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 #cine .cn{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(30px,10vw,60px);color:#fff;letter-spacing:3px;text-shadow:4px 4px 0 #000,0 0 38px currentColor}
 #cine .cs{font-weight:900;font-size:11px;letter-spacing:6px;color:#b58cff}
-#mVer .pnl{border-color:var(--vio)}
-#mVer .logo{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(32px,11vw,54px);color:#fff;text-shadow:3px 3px 0 var(--rd),6px 6px 0 rgba(0,0,0,.6);line-height:1}
-#mVer .vt{display:inline-block;font-weight:900;font-size:12px;color:#3a2300;background:linear-gradient(180deg,var(--g2),var(--g));padding:3px 12px;border-radius:6px;transform:skewX(-10deg);margin-top:10px}
-#mVer .feat{text-align:left;font-size:11px;color:#cdb4ea;line-height:1.6;margin:12px 0;background:rgba(0,0,0,.25);border:1px solid var(--ln);border-radius:10px;padding:10px}
 #toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(18px);z-index:99;opacity:0;background:var(--pn);border:2px solid var(--g);color:var(--g2);font-weight:800;font-size:12px;padding:10px 15px;border-radius:10px;transition:.22s;max-width:88vw;text-align:center;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%)}
 </style></head><body>
+
+<div id="introPlayer">
+<video id="introVideo" src="intro.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="introShade"></div>
+<div class="introUi">
+<div class="introLogo">STAND<br>CHESS</div>
+<div class="introVer" id="introVer">v2.1.0</div><br>
+<button class="introBtn" onclick="startGame()">▶ ВОЙТИ В ИГРУ</button>
+<div class="introSkip" onclick="startGame()">пропустить ›</div>
+</div>
+</div>
+<script>
+function startGame(){
+var p=document.getElementById('introPlayer');if(!p||p.dataset.done)return;p.dataset.done='1';
+var v=document.getElementById('introVideo');try{if(v)v.pause();}catch(e){}
+p.style.opacity='0';setTimeout(function(){p.style.display='none';},420);
+try{if(window.S&&S.unlock)S.unlock();}catch(e){}
+try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback)Telegram.WebApp.HapticFeedback.notificationOccurred('success');}catch(e){}
+try{if(window.resumeAfterIntro)window.resumeAfterIntro();}catch(e){}
+}
+(function(){var v=document.getElementById('introVideo');if(!v)return;
+v.addEventListener('error',function(){v.style.display='none';document.getElementById('introPlayer').style.background='radial-gradient(700px 500px at 50% 30%,#2a1348,#000)';});
+setTimeout(function(){if(v.readyState<2){v.style.display='none';document.getElementById('introPlayer').style.background='radial-gradient(700px 500px at 50% 30%,#2a1348,#000)';}},4500);
+var pl=v.play();if(pl&&pl.catch)pl.catch(function(){});})();
+</script>
+
 <canvas id="fx"></canvas><div id="fxFlash"></div>
 <div id="cine"><div class="cs" id="cineSub">STAND</div><div class="cn" id="cineName">THE WORLD</div></div>
 <div id="app">
-<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.0</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
+<header><div><span class="badge">JOJO</span><span class="ver" id="verChip">v2.1</span><h1>STAND CHESS</h1><div class="sub">⚡ Джостары против Замка DIO ⚡</div></div>
 <div class="hr"><button class="chip" id="muteB">🔊</button><div class="chip" id="netChip">🌐 …</div><div class="chip" id="mChip">🤖 Бот</div></div></header>
 
 <div class="screen on" id="scr-game">
@@ -217,7 +249,7 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px}
 <div class="ib"><input id="addId" placeholder="ID друга (u…)"><button class="btn sl" id="addBtn"><span>＋</span></button></div>
 <button class="btn wd gh" id="shareBtn"><span>📤 Позвать в игру (ссылка)</span></button>
 <div class="lb">Список друзей</div><div id="friendList"></div>
-<div class="nt">⚔ — вызов другу. Зелёная точка = друг в сети. Онлайн работает без внешних библиотек: соединение идёт напрямую через WebSocket.</div>
+<div class="nt">⚔ — вызов другу. Зелёная точка = друг в сети. Онлайн работает через WebSocket без внешних библиотек.</div>
 </div>
 
 <div class="screen" id="scr-skins">
@@ -273,9 +305,6 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px}
 
 <div id="tabs"><button data-s="scr-game" class="on">♟ Игра</button><button data-s="scr-friends">👥 Друзья</button><button data-s="scr-skins">🎨 Скины</button><button data-s="scr-set">⚙️ Ещё</button></div>
 
-<div class="ov" id="mVer"><div class="pnl"><div class="logo">STAND<br>CHESS</div><div class="vt" id="verBig">v2.0.0</div>
-<div class="feat">🌐 <b>Онлайн переписан</b>: свой MQTT-клиент поверх WebSocket — без внешних библиотек, 4 сервера с автопереключением.<br>🎬 <b>Кинематографичные стенды</b>: рука Star Finger, ORA-шквал, стоп-кадр The World с зумом камеры, волнами и после-образами.<br>🐞 Фигуры бота больше не превращаются в ферзей.</div>
-<button class="btn wd" id="verPlay"><span>▶ ИГРАТЬ</span></button></div></div>
 <div class="ov" id="mInv"><div class="pnl"><div class="tt" style="color:var(--inf)">⚔ Вызов!</div><div class="ss" id="invName"></div>
 <div style="display:flex;gap:8px"><button class="btn" id="invAccept"><span>✅ Принять</span></button><button class="btn gh" id="invDecline"><span>✖ Отказать</span></button></div></div></div>
 <div class="ov" id="mPromo"><div class="pnl"><div class="tt">Превращение</div><div class="ss">Пешка дошла до края:</div><div class="op" id="promoO"></div></div></div>
@@ -289,9 +318,10 @@ input[type=range]{width:100%;accent-color:var(--g);height:28px}
 
 <script>
 'use strict';
-var VERSION='v2.0.0',BOT='Chessjj_bot';
+var VERSION='v2.1.0',BOT='Chessjj_bot';
 function $(i){return document.getElementById(i);}
 function safe(f,l){try{f();}catch(e){if(window.console)console.warn(l,e);}}
+window.resumeAfterIntro=function(){safe(function(){if(typeof sizes==='function')sizes();if(typeof S!=='undefined')S.unlock();},'intro');};
 var W='w',B='b';
 var ROLE={q:'Ферзь',r:'Ладья',b:'Слон',n:'Конь',p:'Пешка',k:'Король'};
 var HINT={q:'по всем линиям',r:'по прямой',b:'по диагонали',n:'буквой Г',p:'вперёд, бьёт наискосок',k:'носитель стенда'};
@@ -856,9 +886,9 @@ $('sndFiles').onchange=function(){var f=this.files,ok=0;for(var i=0;i<f.length;i
 var FX={trail:function(){},burst:function(){},stand:function(){},afterMove:function(){},reset:function(){}};
 var Link={ok:false,kind:'',room:'',my:null,host:false,playing:false,seek:false,inv:null,
 send:function(){},challenge:function(){toast('🌐 Сеть ещё подключается');},grant:function(){},watch:function(){},unwatch:function(){},refresh:function(){},
-join:function(){},stop:function(){},retry:function(){},share:function(){}};
+join:function(){},stop:function(){},retry:function(){},share:function(){},toggleSeek:function(){}};
 function initUI(){
-$('verChip').textContent=VERSION;$('verBig').textContent=VERSION;$('verLine').textContent='Версия: '+VERSION;
+$('verChip').textContent=VERSION;$('verLine').textContent='Версия: '+VERSION;$('introVer').textContent=VERSION;
 var tb=document.querySelectorAll('#tabs button');for(var i=0;i<tb.length;i++)(function(b){b.onclick=function(){showScr(b.getAttribute('data-s'));vib(8);};})(tb[i]);
 $('board').addEventListener('click',function(e){var s=e.target.closest('.sq');if(s)tap(+s.getAttribute('data-d'));});
 window.addEventListener('resize',sizes);
@@ -866,7 +896,6 @@ if(window.ResizeObserver){try{new ResizeObserver(sizes).observe($('board'));}cat
 $('netChip').onclick=function(){showScr('scr-friends');};
 $('standBtn').onclick=function(){S.unlock();if(pend){cancelPick();return;}if(!canStand()){toast(botOff(G.turn)?'У бота стенды выключены':'Стенд не готов');return;}beginStand(G.turn,false);};
 $('pickCancel').onclick=cancelPick;
-$('verPlay').onclick=function(){$('mVer').classList.remove('show');S.unlock();S.ev('select');sizes();};
 $('sideW').onclick=function(){side='w';$('sideW').classList.add('on');$('sideB').classList.remove('on');buildCards();};
 $('sideB').onclick=function(){side='b';$('sideB').classList.add('on');$('sideW').classList.remove('on');buildCards();};
 seg('sgMode',function(v){mode=v;set('mode',v);if(v!=='net'){Link.stop();startOff();}else{showScr('scr-friends');ui();}});
@@ -928,7 +957,7 @@ get('friends',function(v){if(v&&v.length){friends=v;renderFriends();friends.forE
 safe(initSound,'snd');
 (function(){try{
 if(TG){try{TG.ready();TG.expand();if(TG.setHeaderColor)TG.setHeaderColor('#12061f');if(TG.setBackgroundColor)TG.setBackgroundColor('#12061f');CS=TG.CloudStorage;}catch(e){}}
-loadGrants();initUI();orient=W;newGame();$('mVer').classList.add('show');
+loadGrants();initUI();orient=W;newGame();
 }catch(e){if(window.console)console.error(e);}})();
 safe(loadCfg,'cfg');
 if(TG&&TG.BackButton){try{TG.BackButton.onClick(function(){if(pend){cancelPick();return;}
@@ -960,26 +989,4 @@ function glitch(n){for(var i=0;i<n;i++)add({x:Math.random()*innerWidth,y:Math.ra
 function thread(x,y,c,n){for(var i=0;i<n;i++)add({x:x,y:y,t:'thread',c:c,s:50+Math.random()*90,r:Math.random()*6.283,ttl:30+Math.random()*18,vr:(Math.random()-.5)*.13});}
 function snow(x,y,n){for(var i=0;i<n;i++)add({x:x+(Math.random()-.5)*170,y:y+(Math.random()-.5)*170,vx:(Math.random()-.5)*.8,vy:.5+Math.random(),t:'shard',c:'#8fe8ff',s:2.5+Math.random()*4.5,r:Math.random()*6,vr:(Math.random()-.5)*.3,ttl:40+Math.random()*24});}
 function punch(x,y,c){add({x:x,y:y,t:'punch',c:c,s:16+Math.random()*14,ttl:12,r:Math.random()*6.283,w:3.4});}
-function cardsFx(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=2+Math.random()*3.4;add({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,g:.12,t:'card',c:'#fff',s:8+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.34,ttl:40+Math.random()*18});}}
-function bolt(x,y,c){add({x:x,y:y-150,t:'bolt',c:c,s:150,ttl:13,w:2.6});}
-function star(x,y,c,s){add({x:x,y:y,t:'star',c:c,s:s||22,ttl:14,r:Math.random()*3,w:3});}
-function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
-if(tsActive){var r=rect();cx.save();cx.beginPath();cx.rect(r.left,r.top,r.width,r.height);cx.clip();
-waveT+=.045;
-for(var wv=0;wv<6;wv++){var yy=r.top+((wv+.5)/6)*r.height+Math.sin(waveT+wv)*6;
-cx.beginPath();cx.globalAlpha=.30+.14*Math.sin(waveT*1.6+wv);
-cx.strokeStyle=wv%2?'#ffffff':'#cbb6ff';cx.lineWidth=1.6;
-for(var xx=r.left;xx<=r.right;xx+=8){var yv=yy+Math.sin((xx-r.left)*.028+waveT*2.1+wv*1.3)*7;
-if(xx===r.left)cx.moveTo(xx,yv);else cx.lineTo(xx,yv);}cx.stroke();}
-cx.globalAlpha=.10;cx.fillStyle='#fff';
-var band=r.left+((waveT*90)%(r.width+160))-80;cx.fillRect(band,r.top,46,r.height);
-cx.restore();cx.globalAlpha=1;}
-for(var i=P.length-1;i>=0;i--){var p=P[i];p.l++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;var t=p.l/p.ttl;
-if(t>=1){P.splice(i,1);continue;}
-cx.globalAlpha=Math.max(0,1-t)*p.a;cx.strokeStyle=p.c;cx.fillStyle=p.c;cx.lineWidth=p.w;
-if(p.t==='spark'){cx.beginPath();cx.arc(p.x,p.y,Math.max(.4,p.s*(1-t*.6)),0,6.283);cx.fill();}
-else if(p.t==='ring'){cx.beginPath();cx.arc(p.x,p.y,p.s+p.l*4.6,0,6.283);cx.stroke();}
-else if(p.t==='line'){cx.fillRect(p.x,p.y,p.s,2);}
-else if(p.t==='star'){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);var R=p.s*(1+t*.8);cx.beginPath();
-for(var k=0;k<8;k++){var an=k*Math.PI/4,rr=k%2?R*.36:R;cx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}cx.closePath();cx.fill();cx.restore();}
-else if(p.t==='shard'){cx.save();cx.translate
+function cardsFx(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=2+Math.random()*3.4;add({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,g:.12,t:'card',c:'#fff',s:8+Math.random
